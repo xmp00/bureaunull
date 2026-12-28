@@ -2,7 +2,10 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const projects=[
-    ['atlas','2025-atlas-construction'], ['axiom','2018-axiom-architecture'], ['atelier','2013-atelier-mirage']
+    {slug:'2026-siromahos',image:'assets/siromahos/overview.webp',alt:'Siromakh, Father Raphael’s digital library',meta:'Digital library · Live website'},
+    {slug:'2025-atlas-construction',demo:'atlas'},
+    {slug:'2018-axiom-architecture',demo:'axiom'},
+    {slug:'2013-atelier-mirage',demo:'atelier'}
   ];
   const names=JSON.parse($('caseNames').textContent);
   const rates=JSON.parse($('priceRules').textContent);
@@ -14,13 +17,16 @@
   let frame=0;
   function show(step){
     frame=(frame+step+projects.length)%projects.length;
-    const [demo,slug]=projects[frame];
-    $('projectIndex').textContent='0'+(frame+1)+' / 03';
+    const {slug,demo,image,alt,meta}=projects[frame];
+    const caseUrl='cases/'+slug+'.html';
+    $('projectIndex').textContent=String(frame+1).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0');
     $('projectName').textContent=names[slug]+' ↗';
-    $('projectName').href='cases/'+slug+'.html';
-    $('projectLink').href='demos/'+demo+'.html';
-    $('projectImage').src='assets/v17-previews/'+demo+'-overview.webp';
-    $('projectImage').alt='Explore the '+names[slug]+' website demonstration';
+    $('projectName').href=caseUrl;
+    $('projectMeta').textContent=meta||'Client project · Interactive demo';
+    $('projectLink').href=demo?'demos/'+demo+'.html':caseUrl;
+    $('projectLink').querySelector('.launch').textContent=demo?'Open demo ↗':'Read case study ↗';
+    $('projectImage').src=image||'assets/v17-previews/'+demo+'-overview.webp';
+    $('projectImage').alt=alt||'Explore the '+names[slug]+' website demonstration';
   }
   $('prev').onclick=()=>show(-1);
   $('next').onclick=()=>show(1);

@@ -169,6 +169,14 @@ a.work-card .card-link{font-family:'JetBrains Mono',monospace;font-size:.78rem;c
 .work-cta h2{margin:0 auto 16px;max-width:740px;text-wrap:balance}
 .work-cta p{margin:0 auto 24px;max-width:550px;color:#b9b9c5;line-height:1.6}
 .work-cta .btn{margin:4px;max-width:100%}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;border:0!important}
+.work-feature{grid-column:1/-1}
+@media(min-width:761px){
+ .work-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+ .work-feature .work-card-info{padding-inline:clamp(24px,4vw,60px)}
+ .work-feature h3{font-size:clamp(2rem,3.8vw,3.5rem)}
+ .work-feature p{font-size:clamp(.95rem,1.2vw,1.1rem);max-width:42ch}
+}
 @media(min-width:760px){
  .work-card[data-work-kind=training]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
  .work-card[data-work-kind=training] .work-card-img{align-self:center}
@@ -228,11 +236,11 @@ a.work-card .card-link{font-family:'JetBrains Mono',monospace;font-size:.78rem;c
     <span class="label">// Bureau Null   /   Portfolio</span>
     <div class="work-intro">
       <h1 class="display">Selected work<span>.</span></h1>
-      <p>Explore four client projects, two sites in development, nine independent concepts and a training lab. Read the story or try a demo.</p>
+      <p>Explore five client projects, two sites in development, nine independent concepts and a training lab.</p>
     </div>
     <div class="work-filters" hidden role="group" aria-label="Filter work by project type">
-        <button type="button" data-work-filter="all" aria-pressed="true" aria-controls="work-collection">All work <span>16</span></button>
-        <button type="button" data-work-filter="client" aria-pressed="false" aria-controls="work-collection">Client projects <span>04</span></button>
+        <button type="button" data-work-filter="all" aria-pressed="true" aria-controls="work-collection">All work <span>17</span></button>
+        <button type="button" data-work-filter="client" aria-pressed="false" aria-controls="work-collection">Client projects <span>05</span></button>
         <button type="button" data-work-filter="progress" aria-pressed="false" aria-controls="work-collection">In development <span>02</span></button>
         <button type="button" data-work-filter="concept" aria-pressed="false" aria-controls="work-collection">Independent concepts <span>09</span></button>
         <button type="button" data-work-filter="training" aria-pressed="false" aria-controls="work-collection">Training <span>01</span></button>
@@ -247,12 +255,26 @@ a.work-card .card-link{font-family:'JetBrains Mono',monospace;font-size:.78rem;c
     <div class="work-collection" data-work-group="client" id="work-client">
       <div class="work-section-head">
         <h2 class="display">Client projects</h2>
-        <p>These interactive reconstructions illustrate the original briefs. Client systems and confidential records stay private.</p>
+        <p>Visit the live Siromakh library or try interactive demos of the other four projects. The demos keep client systems and confidential records private.</p>
       </div>
       <div class="work-grid">
+        <article class="work-card work-feature reveal" data-work-kind="client">
+          <div class="work-card-img">
+            <img src="assets/siromahos/overview.webp" width="1440" height="1000" alt="" fetchpriority="high">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Live website</span><span>Digital library</span></div>
+            <h3><a class="work-primary" href="cases/2026-siromahos.html">Siromakh<span class="visually-hidden"> — read case study</span></a></h3>
+            <p>Browse Father Raphael’s books, read his talks in Russian and English side by side, and explore the places he describes on Mount Athos.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read case study →</span>
+              <a class="work-demo" href="https://siromahos.com/?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Visit live site for Siromakh (opens in a new tab)">Visit live site <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
         <article class="work-card reveal" data-work-kind="client">
           <div class="work-card-img">
-            <img src="assets/v17-previews/atlas-overview.webp" width="1440" height="1000" alt="" fetchpriority="high" decoding="async">
+            <img src="assets/v17-previews/atlas-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
           </div>
           <div class="work-card-info">
             <div class="work-meta"><span>Client project</span><span>Construction</span></div>
@@ -266,7 +288,7 @@ a.work-card .card-link{font-family:'JetBrains Mono',monospace;font-size:.78rem;c
         </article>
         <article class="work-card reveal" data-work-kind="client">
           <div class="work-card-img">
-            <img src="assets/v17-previews/atelier-overview.webp" width="1440" height="1000" alt="" loading="eager" decoding="async">
+            <img src="assets/v17-previews/atelier-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
           </div>
           <div class="work-card-info">
             <div class="work-meta"><span>Client project</span><span>Interior design</span></div>
