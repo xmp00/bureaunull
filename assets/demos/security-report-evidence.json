@@ -1,0 +1,237 @@
+{
+  "title": "Bureau Null owned authorization lab",
+  "generatedAt": "2026-10-18T03:07:14.096Z",
+  "scope": "Two synthetic accounts, two document records, GET /documents/:id; loopback only.",
+  "limitations": "Minimal fixture. No production system, third-party service, Dante target, client data, write operation or wider authorization surface was tested.",
+  "fixtureSha256": "64f2cc974ae73811e8ed8eaef16179d3129388172f443726a4e14841fc1036f0",
+  "summary": {
+    "requests": 12,
+    "passed": 12,
+    "verifiedFinding": "Missing server-side document ownership check in the vulnerable variant.",
+    "fix": "Return 403 before response data is sent when authenticated account does not own the document."
+  },
+  "records": [
+    {
+      "variant": "vulnerable",
+      "scenario": "A reads own record",
+      "request": {
+        "method": "GET",
+        "path": "/documents/doc-a",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "Bearer [account-a fixture token redacted]"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "doc-a",
+          "owner": "account-a",
+          "title": "Synthetic project plan A",
+          "content": "SYNTHETIC: Account A planning note."
+        }
+      },
+      "pass": true
+    },
+    {
+      "variant": "vulnerable",
+      "scenario": "B reads own record",
+      "request": {
+        "method": "GET",
+        "path": "/documents/doc-b",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "Bearer [account-b fixture token redacted]"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "doc-b",
+          "owner": "account-b",
+          "title": "Synthetic project plan B",
+          "content": "SYNTHETIC: Account B planning note."
+        }
+      },
+      "pass": true
+    },
+    {
+      "variant": "vulnerable",
+      "scenario": "B requests A record",
+      "request": {
+        "method": "GET",
+        "path": "/documents/doc-a",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "Bearer [account-b fixture token redacted]"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "doc-a",
+          "owner": "account-a",
+          "title": "Synthetic project plan A",
+          "content": "SYNTHETIC: Account A planning note."
+        }
+      },
+      "pass": true
+    },
+    {
+      "variant": "vulnerable",
+      "scenario": "A requests B record",
+      "request": {
+        "method": "GET",
+        "path": "/documents/doc-b",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "Bearer [account-a fixture token redacted]"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "doc-b",
+          "owner": "account-b",
+          "title": "Synthetic project plan B",
+          "content": "SYNTHETIC: Account B planning note."
+        }
+      },
+      "pass": true
+    },
+    {
+      "variant": "vulnerable",
+      "scenario": "Unauthenticated request",
+      "request": {
+        "method": "GET",
+        "path": "/documents/doc-a",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "none"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "authentication_required"
+        }
+      },
+      "pass": true
+    },
+    {
+      "variant": "vulnerable",
+      "scenario": "Missing record",
+      "request": {
+        "method": "GET",
+        "path": "/documents/absent",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "Bearer [account-b fixture token redacted]"
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "error": "not_found"
+        }
+      },
+      "pass": true
+    },
+    {
+      "variant": "fixed",
+      "scenario": "A reads own record",
+      "request": {
+        "method": "GET",
+        "path": "/documents/doc-a",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "Bearer [account-a fixture token redacted]"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "doc-a",
+          "owner": "account-a",
+          "title": "Synthetic project plan A",
+          "content": "SYNTHETIC: Account A planning note."
+        }
+      },
+      "pass": true
+    },
+    {
+      "variant": "fixed",
+      "scenario": "B reads own record",
+      "request": {
+        "method": "GET",
+        "path": "/documents/doc-b",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "Bearer [account-b fixture token redacted]"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "doc-b",
+          "owner": "account-b",
+          "title": "Synthetic project plan B",
+          "content": "SYNTHETIC: Account B planning note."
+        }
+      },
+      "pass": true
+    },
+    {
+      "variant": "fixed",
+      "scenario": "B requests A record",
+      "request": {
+        "method": "GET",
+        "path": "/documents/doc-a",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "Bearer [account-b fixture token redacted]"
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": "forbidden"
+        }
+      },
+      "pass": true
+    },
+    {
+      "variant": "fixed",
+      "scenario": "A requests B record",
+      "request": {
+        "method": "GET",
+        "path": "/documents/doc-b",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "Bearer [account-a fixture token redacted]"
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": "forbidden"
+        }
+      },
+      "pass": true
+    },
+    {
+      "variant": "fixed",
+      "scenario": "Unauthenticated request",
+      "request": {
+        "method": "GET",
+        "path": "/documents/doc-a",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "none"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "authentication_required"
+        }
+      },
+      "pass": true
+    },
+    {
+      "variant": "fixed",
+      "scenario": "Missing record",
+      "request": {
+        "method": "GET",
+        "path": "/documents/absent",
+        "host": "127.0.0.1:[ephemeral port]",
+        "authorization": "Bearer [account-b fixture token redacted]"
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "error": "not_found"
+        }
+      },
+      "pass": true
+    }
+  ]
+}

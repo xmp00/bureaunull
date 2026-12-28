@@ -1,0 +1,178 @@
+
+/* Section styles are scoped so the shared navigation and footer stay intact. */
+.sec-page{--signal:#ff7184;--line:#32323d;--copy:#bcbcc8;--surface:#111116;--sec-mono:"JetBrains Mono",ui-monospace,monospace;--sec-display:"Space Grotesk",system-ui,sans-serif;overflow-wrap:anywhere}
+.sec-page *{min-width:0}
+.sec-page [hidden]{display:none!important}
+.sec-page :where(a,button,input,select,summary,textarea,[id]){scroll-margin-block:106px 26px}
+.sec-page :where(input,select,button,textarea){font:inherit}
+.sec-page :where(input,select,button,summary){cursor:pointer}
+.sec-page :where(input,select,textarea){color-scheme:dark}
+.sec-page :focus-visible{outline:3px solid var(--signal);outline-offset:5px}
+.sec-page section{padding:clamp(60px,7vw,106px) 0;border-bottom:1px solid var(--line)}
+.sec-page .wrap{width:100%;padding-inline:clamp(20px,4vw,44px)}
+.sec-page p,.sec-page dd{color:var(--copy);line-height:1.65;font-size:1rem}
+.sec-page :where(a,button){text-underline-offset:5px}
+.sec-page .sec-key,.sec-page .hero-note,.sec-page .sec-risk,.sec-page .sec-stamp,.sec-page .sec-paper-kicker,.sec-doc header span{font:500 .76rem/1.55 var(--sec-mono);letter-spacing:.065em;text-transform:uppercase}
+.sec-page .sec-key{color:var(--signal);margin-bottom:20px}
+.sec-page .display{font-family:var(--sec-display);font-weight:600;font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.055em;text-wrap:balance;line-height:1.04}
+.sec-page h3{font:600 clamp(1.35rem,2.2vw,1.85rem)/1.13 var(--sec-display);letter-spacing:-.04em;text-wrap:balance}
+.sec-page .btn,.sec-page .sec-link{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:13px;min-height:46px;font:600 .9rem/1.35 var(--sec-mono)}
+.sec-page .btn{max-width:100%;background:transparent;color:var(--text);border:1px solid #666673;border-radius:5px;padding:15px 20px}
+.sec-page .btn-primary{color:#17070b;background:var(--signal);border-color:transparent}
+.sec-page .btn:hover{border-color:var(--signal);color:var(--signal)}
+.sec-page .btn-primary:hover{color:#17070b;background:#ff97a5;border-color:#ff97a5}
+.sec-page .btn span,.sec-page .sec-link span{font-size:1.1em}
+.sec-page .sec-link,.sec-page .sec-aside a,.sec-page .sec-faq a{text-decoration:underline;text-decoration-thickness:1px}
+.sec-page .sec-link:hover,.sec-page .sec-aside a,.sec-page .sec-faq a{color:var(--signal)}
+.sec-page .sec-aside a:hover,.sec-page .sec-faq a:hover{color:#fff}
+.sec-page .hero-sec{background:radial-gradient(ellipse at 80% 46%,#3f151e66,transparent 56%);padding:clamp(140px,13vw,210px) 0 clamp(70px,8vw,120px)}
+.sec-hero-grid,.sec-report-grid,.sec-faq-grid,.sec-page .calc-container{display:grid;align-items:center;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(40px,6vw,94px)}
+.sec-page h1.display{font-size:clamp(3.25rem,6.1vw,5.7rem);letter-spacing:-.065em;line-height:1.01;text-wrap:initial;max-width:14ch}
+.sec-page h1 span{color:var(--signal)}
+.sec-page .hero-subhead{max-width:56ch;font-size:clamp(1rem,1.45vw,1.17rem);margin:25px 0 30px}
+.sec-page .hero-btns{display:flex;gap:12px 26px;align-items:center;flex-wrap:wrap}
+.sec-page .hero-note{margin-top:19px;letter-spacing:0;text-transform:none;font-size:.83rem}
+.sec-page .hero-note strong{color:#fff}
+.sec-preview{position:relative;padding:0 18px 18px 0;isolation:isolate}
+.sec-preview:before,.sec-preview:after{content:"";position:absolute;inset:9px 9px 9px 9px;border:1px solid #90525e;background:#1e1216;z-index:-1}
+.sec-preview:after{inset:18px 0 0 18px;z-index:-2;border-color:#49333b}
+.sec-paper{background:#efeee8;color:#19191e;padding:clamp(20px,3vw,39px);box-shadow:0 20px 65px #0003;position:relative;clip-path:polygon(0 0,calc(100% - 32px) 0,100% 32px,100% 100%,0 100%)}
+.sec-paper:after{content:"";position:absolute;top:0;right:0;width:32px;height:32px;background:#ff7184}
+.sec-stamp,.sec-doc header,.sec-card-bottom,.sec-summary-head,.sec-page .close-sec,.sec-page .calc-total dl div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sec-stamp{border-bottom:2px solid #19191e;padding-bottom:16px;padding-right:5px}
+.sec-stamp strong,.sec-doc header strong{font:700 1.2rem/1.3 var(--sec-display);letter-spacing:-.05em;text-transform:none}
+.sec-stamp span{font-size:.69rem}
+.sec-page .sec-paper-kicker{font-size:.67rem;letter-spacing:.045em;color:#66464e;margin:30px 0 10px}
+.sec-paper h2{font:600 clamp(1.65rem,2.75vw,2.4rem)/1.09 var(--sec-display);letter-spacing:-.055em}
+.sec-paper dl{margin:25px 0 15px}
+.sec-paper dl div,.sec-doc dl div{display:grid;grid-template-columns:minmax(0,.37fr) minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #c4c4c0}
+.sec-paper dt,.sec-doc dt,.sec-page .sec-paper dd{color:#24242a;font-size:.86rem;line-height:1.5}
+.sec-paper dt{color:#58585f}
+.sec-paper .sec-link:hover{color:#9a243c}
+.sec-paper .sec-link{font-size:.84rem}
+.sec-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ba2640;margin-right:4px}
+.sec-page .sec-intro>p:not(.sec-key){max-width:69ch;margin-top:18px}
+.sec-intro .btn{margin-top:24px}
+.sec-page .svc-grid,.sec-page .case-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+.sec-page .svc-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:clamp(20px,2.5vw,36px)}
+.sec-page .svc-card .sec-key{color:var(--copy);font-size:.71rem;margin-bottom:15px}
+.sec-page .svc-card .sec-key span{color:var(--signal)}
+.sec-page .svc-card .sec-description{font-size:.96rem;padding:12px 0 24px;max-width:60ch}
+.sec-page .sec-card-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.sec-page .svc-card .price{font-size:.82rem}
+.sec-page .svc-card .price strong{font:500 1.35rem/1.4 var(--sec-mono);color:#fff}
+.sec-page .svc-card .sec-link{color:var(--signal)}
+.sec-page .svc-card .sec-link:hover{color:#fff}
+.sec-page .sec-aside{margin-top:22px;font-size:.91rem;max-width:94ch}
+.sec-page .sec-aside+.sec-aside{margin-top:10px}
+.sec-report-grid,.sec-faq-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.24fr);align-items:start}
+.sec-doc{border:1px solid #46464f;border-top:3px solid var(--signal);padding:clamp(20px,3vw,40px);border-radius:3px}
+.sec-doc header span{color:var(--copy)}
+.sec-page .sec-disclaimer{font-size:.86rem;margin:14px 0 30px;color:var(--copy)}
+.sec-page .sec-risk{margin:12px 0 24px;color:var(--signal)}
+.sec-doc dl div{padding:16px 0;border-color:var(--line);grid-template-columns:minmax(0,.33fr) minmax(0,1fr);gap:24px}
+.sec-doc dl div:last-child{padding-bottom:0}
+.sec-doc dt{color:#f2f2f4;font-weight:600}
+.sec-page .sec-doc dd{font-size:.93rem;line-height:1.54}
+.sec-page .calc-container{align-items:start;margin-top:32px;gap:clamp(32px,5vw,88px)}
+.sec-page fieldset{border:none;min-inline-size:0}
+.sec-page .calc-row{border-bottom:1px solid var(--line);padding:21px 0;display:block}
+.sec-page .calc-row:first-of-type{padding-top:0}
+.sec-page .calc-row b,.sec-page .calc-row label{display:block;font-weight:600;font-size:1rem;line-height:1.5}
+.sec-page .calc-row select,.sec-page textarea{display:block;background:#141419;color:#f3f3fa;border:1px solid #666672;padding:12px;border-radius:4px;width:100%;max-width:100%;font-size:1rem}
+.sec-page .calc-row select{min-height:48px;white-space:nowrap;text-overflow:ellipsis;margin-top:10px}
+.sec-page .sec-count{display:grid;grid-template-columns:minmax(0,1fr) 74px;align-items:center;gap:18px}
+.sec-page .sec-count select{margin:0}
+.sec-page .sec-choice{display:grid;grid-template-columns:23px minmax(0,1fr) auto;gap:14px;position:relative;cursor:pointer}
+.sec-page .sec-choice input{width:21px;height:21px;accent-color:var(--signal);margin-top:2px}
+.sec-page #secBaseAmount{font:500 .92rem/1.5 var(--sec-mono);color:var(--signal)}
+.sec-page .sec-choice strong{font:500 .9rem/1.6 var(--sec-mono)}
+.sec-page .sec-choice.unavailable{cursor:default;color:#bfbfca}
+.sec-page .sec-choice.unavailable strong{text-decoration:line-through}
+.sec-page .sec-choice input:disabled{cursor:default}
+.sec-page .sec-help,.sec-page .sec-choice small{display:block;font-size:.9rem;line-height:1.6;color:var(--copy);margin-top:6px}
+.sec-page .calc-total{padding:clamp(20px,2.7vw,38px);background:var(--surface);border:1px solid var(--line);border-radius:5px}
+.sec-page #secReset{font:500 .86rem var(--sec-mono);background:none;color:var(--copy);padding:12px 0;border:none;text-decoration:underline}
+.sec-page #secReset:hover{color:#fff}
+.sec-page .calc-total dl{margin:16px 0 22px}
+.sec-page .calc-total dl div{flex-wrap:nowrap;align-items:baseline;border-top:1px solid var(--line);padding:11px 0}
+.sec-page .calc-total dl dt{font-size:.92rem;color:var(--copy)}
+.sec-page .calc-total dl dd{font:500 .96rem/1.5 var(--sec-mono);color:#fff;flex-shrink:0}
+.sec-page .sec-price-block{border-top:1px solid #646470;padding:20px 0 12px;color:var(--copy);font-size:.9rem}
+.sec-page #secTotal{display:block;font:600 clamp(2.5rem,4vw,3.65rem)/1.25 var(--sec-display);font-variant-numeric:tabular-nums;color:var(--signal);letter-spacing:-.055em}
+.sec-page #secNotice:not(:empty),.sec-page #secCopyStatus:not(:empty){font-size:.9rem;color:var(--text);margin:12px 0 0}
+.sec-page .calc-cta{display:grid;gap:10px;margin-top:24px}
+.sec-page .calc-total details{margin:7px 0}
+.sec-page summary{cursor:pointer;padding:12px 0}
+.sec-page summary::marker{color:var(--signal)}
+.sec-page textarea{margin:5px 0 18px;resize:vertical;line-height:1.5}
+.sec-page .sec-fallback{margin-top:30px;max-width:62ch}
+.sec-page .sec-fallback .btn{margin-top:20px}
+.sec-page .case-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.sec-page .case-links a{display:block}
+.sec-page .case-links .sec-key{display:block;margin:20px 0 8px}
+.sec-page .case-links p{font-size:.94rem;margin-top:12px}
+.sec-page .case-links img{width:100%;height:auto;object-fit:cover;border:1px solid var(--line);border-radius:4px}
+.sec-page .case-links a:hover h3{color:var(--signal)}
+.sec-page .case-links h3 span{font-size:.8em}
+.sec-page .sec-faq details{border-top:1px solid var(--line)}
+.sec-page .sec-faq details:last-child{border-bottom:1px solid var(--line)}
+.sec-page .sec-faq summary{font-weight:600;font-size:1.05rem;padding:19px 0}
+.sec-page .sec-faq details p{padding:0 0 20px;font-size:.97rem;max-width:64ch}
+.sec-page .close-sec{padding-block:72px;gap:30px}
+.sec-page .close-sec h2{font-size:clamp(2rem,3.6vw,3rem)}
+@media(max-width:960px){
+ .sec-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:32px}
+ .sec-page .hero-sec{padding-top:136px}
+ .sec-page h1.display{font-size:clamp(2.8rem,6.25vw,4.1rem)}
+ .sec-report-grid,.sec-faq-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:30px}
+ .sec-doc dl div{grid-template-columns:1fr;gap:6px}
+ .sec-page .calc-container{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+ .sec-page .sec-choice{grid-template-columns:23px minmax(0,1fr)}
+ .sec-page .sec-choice strong{grid-column:2}
+}
+@media(max-width:760px){
+ .sec-page .hero-sec{padding:126px 0 54px}
+ .sec-page .sec-hero-grid,.sec-page .svc-grid,.sec-page .sec-report-grid,.sec-page .calc-container,.sec-page .case-links,.sec-page .sec-faq-grid{grid-template-columns:minmax(0,1fr)}
+ .sec-page h1.display{font-size:clamp(2.6rem,10.5vw,4rem)}
+ .sec-page .sec-heading{max-width:35rem}
+ .sec-page .sec-preview{max-width:32rem}
+ .sec-page .case-links{gap:36px}
+ .sec-page section{padding:52px 0}
+ .sec-page .sec-count{gap:12px}
+ .sec-page .sec-choice{gap:9px}
+ .sec-page .hero-subhead{margin:18px 0 22px}
+ .sec-page .close-sec{padding-block:54px}
+ .sec-page .hero-btns{gap:6px 18px}
+ .sec-page .hero-note{margin-top:12px}
+}
+@media(max-width:420px){
+ .sec-page .sec-preview{padding:0 10px 10px 0}
+ .sec-preview:before{inset:5px}
+ .sec-preview:after{inset:10px 0 0 10px}
+ .sec-page .sec-paper dl div{grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:6px}
+ .sec-page .sec-intro .btn,.sec-page .hero-btns .btn,.sec-page .close-sec .btn{width:100%}
+ .sec-page .hero-btns{justify-content:center}
+ .sec-page .hero-note{text-align:center}
+ .sec-page .sec-count{grid-template-columns:minmax(0,1fr) 64px}
+ .sec-page .sec-count select{padding-inline:8px}
+ .sec-page .calc-row select{font-size:16px}
+}
+@media print{
+ .sec-page *,body{color:#15151a!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+ .sec-page section{padding:6mm 0;border:none}
+ .sec-page .wrap{padding:0;max-width:100%}
+ body>nav,body>.footer,body>.skip-link,.sec-page button,.sec-page .calc-cta,.sec-page .hero-btns,.sec-page .sec-preview,.bn-pill,.bn-burger,.bn-mobilemenu,.bn-loader,.bn-progress,.bn-noise{display:none!important}
+ .sec-page .sec-doc,.sec-page .svc-card{break-inside:avoid;border-color:#555}
+ .sec-report-grid,.sec-hero-grid,.sec-faq-grid,.sec-page .calc-container{display:block}
+ .sec-page .sec-intro{margin-bottom:6mm}
+ .sec-page h1.display,.sec-page h2.display{font-size:22pt}
+ body.sec-printing>:not(main),body.sec-printing .sec-page>:not(#evidence),body.sec-printing .sec-report-grid>:not(#sample-report){display:none!important}
+ body.sec-printing .sec-page #evidence{padding:0}
+ .sec-page .sec-doc{padding:6mm;display:block}
+ .sec-page .sec-doc h3{font-size:19pt}
+ .sec-page .sec-doc p,.sec-page .sec-doc dt,.sec-page .sec-doc dd{font-size:10.5pt;line-height:1.45}
+ .sec-page .sec-doc dl div{display:grid;grid-template-columns:26% 1fr;gap:3mm;padding:3mm 0;border-color:#bbb}
+ .sec-page .sec-doc .sec-disclaimer{margin:4mm 0 6mm}
+ .sec-page .sec-doc .sec-risk{margin:3mm 0 5mm}
+}

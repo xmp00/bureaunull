@@ -1,28 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Journal — Bureau Null | Notes from the terminal</title>
-<meta name="description" content="Notes from the terminal: practical writing on website costs in Ireland, small business cybersecurity, hand-coded engineering, and selected case studies from Bureau Null.">
-<link rel="canonical" href="https://bureaunull.com/journal.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Bureau Null">
-<meta property="og:title" content="Journal — Bureau Null | Notes from the terminal">
-<meta property="og:description" content="Notes from the terminal: practical writing on website costs in Ireland, small business cybersecurity, hand-coded engineering, and selected case studies from Bureau Null.">
-<meta property="og:url" content="https://bureaunull.com/journal.html">
-<meta property="og:image" content="https://bureaunull.com/images/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="624">
-<meta property="og:image:alt" content="Bureau Null — websites that win clients. Design, code, security.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Journal — Bureau Null | Notes from the terminal">
-<meta name="twitter:description" content="Notes from the terminal: practical writing on website costs in Ireland, small business cybersecurity, hand-coded engineering, and selected case studies from Bureau Null.">
-<meta name="twitter:image" content="https://bureaunull.com/images/og.jpg">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <link rel="stylesheet" href="fonts/fonts.css">
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
+
+
 <style>
 :root{--void:#060608;--panel:#0e0e12;--border:#1e1e28;--text:#e8e8ec;--dim:#9a9aa8;--violet:#00e676;--terminal:#00e676;--caution:#00e676;}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -168,175 +168,117 @@ section{padding:120px 0}
 @media(max-width:960px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="brand.css">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Blog",
- "name": "Journal — Bureau Null | Notes from the terminal",
- "description": "Notes from the terminal: practical writing on website costs in Ireland, small business cybersecurity, hand-coded engineering, and selected case studies from Bureau Null.",
- "url": "https://bureaunull.com/journal.html"
-}
-</script>
-</head>
-<body>
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="logo">Bureau<span>Null</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="work.html">Work</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="index.html#pricing">Pricing</a></li>
-      <li><a href="security.html">Security</a></li>
-      <li><a href="journal.html">Journal</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-      <li><a class="nav-cta" href="index.html#pricing">Start a project</a></li>
-    </ul>
-  </div>
-</nav>
 
-<section class="hero-journal">
+
+<title>Journal on websites, costs and security | Bureau Null</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="description" content="Guides to planning a business website, choosing a platform, estimating ongoing costs and deciding what to check before launch."><meta name="theme-color" content="#070a0a"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Journal on websites, costs and security | Bureau Null"><meta name="twitter:description" content="Guides to planning a business website, choosing a platform, estimating ongoing costs and deciding what to check before launch."><meta name="twitter:image" content="https://www.bureaunull.com/assets/v38/art/journal-hero-960.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://www.bureaunull.com/journal.html"><meta property="og:site_name" content="Bureau Null"><meta property="og:image" content="https://www.bureaunull.com/assets/v38/art/journal-hero-960.webp"><meta property="og:title" content="Journal on websites, costs and security | Bureau Null"><meta property="og:description" content="Guides to planning a business website, choosing a platform, estimating ongoing costs and deciding what to check before launch."><meta property="og:locale" content="en_IE"><link rel="canonical" href="https://www.bureaunull.com/journal.html"><link rel="stylesheet" href="brand.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Journal on websites, costs and security | Bureau Null", "url": "https://www.bureaunull.com/journal.html", "description": "Guides to planning a business website, choosing a platform, estimating ongoing costs and deciding what to check before launch.", "image": "https://www.bureaunull.com/assets/v38/art/journal-hero-960.webp", "publisher": {"@type": "Organization", "@id": "https://www.bureaunull.com/#studio", "url": "https://www.bureaunull.com/", "name": "Bureau Null", "email": "hello@bureaunull.com", "logo": "https://www.bureaunull.com/favicon.svg"}, "isPartOf": {"@type": "WebSite", "url": "https://www.bureaunull.com/", "name": "Bureau Null"}}</script></head>
+<body class="b-shell b-journal">
+<a href="#main" class="skip-link">Skip to content</a>
+<nav class="b-nav" id="nav" aria-label="Main"><div class="b-inner"><a class="b-logo" href="./" aria-label="Bureau Null home"><img src="favicon.svg" width="32" height="32" alt="">Bureau<span>Null</span></a>
+<div class="b-links"><a href="work.html">Work</a><a href="./#pricing">Pricing</a><a href="security.html">Security</a><a href="about.html">About</a><a href="journal.html" aria-current="page">Journal</a><a href="./#contact">Contact</a></div><a class="b-start" href="./#contact">Start a project ↗</a>
+<button id="menuToggle" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" type="button">Menu <span aria-hidden="true">☰</span></button></div>
+<dialog id="mobileMenu" aria-label="Site menu"><div class="b-menutop"><a class="b-logo" href="./" aria-label="Bureau Null home"><img src="favicon.svg" width="32" height="32" alt="">Bureau<span>Null</span></a><button id="closeMenu" type="button" aria-label="Close menu" autofocus>Close ×</button></div>
+<div class="b-mobilelinks"><a href="work.html">Work</a><a href="./#pricing">Pricing</a><a href="security.html">Security</a><a href="about.html">About</a><a href="journal.html" aria-current="page">Journal</a><a href="./#contact">Contact</a><a class="b-start" href="./#contact">Start a project ↗</a></div></dialog></nav>
+
+<main id="main" tabindex="-1"><section class="hero-journal">
   <div class="wrap">
-    <span class="label">/var/log/journal.log</span>
-    <h1 class="display">Journal.<br>Notes from the terminal.</h1>
-    <p>Practical writing on what websites cost, how they get hacked, and how they should be built — plus the case studies that taught us.</p>
+    <span class="label">// Bureau Null Journal</span>
+    <h1 class="display">Before you<br>commission a site.</h1>
+    <p>Compare quotes, choose who will publish changes and work out which security checks matter for your business.</p>
   </div>
 </section>
 
 <section style="padding-top:0">
   <div class="wrap">
+    <h2 class="display" style="font-size:1.4rem;margin-bottom:24px">Guides · updated 28 December 2026</h2>
     <div class="journal-grid">
-
-        <a class="j-card reveal" href="journal/how-much-does-a-website-cost-ireland.html">
-          <div class="j-card-img">
-            <div class="placeholder" style="background:linear-gradient(135deg,#1a2a1f,#0f3d2e)">&euro;</div>
-          </div>
-          <div class="j-card-info">
-            <span class="label">Pricing</span>
-            <h3>How much does a website cost in Ireland? (2026 honest breakdown)</h3>
-            <p>Type "website cost Ireland" into a search engine and you will find two kinds of answers: agencies hiding behind "it depends", and DIY platforms advertising prices that quietly triple by year two.</p>
-            <div class="j-card-meta"><span>2026-01-20</span><span>7 min read</span></div>
-          </div>
-        </a>
-        <a class="j-card reveal" href="journal/small-business-cybersecurity-ireland.html">
-          <div class="j-card-img">
-            <div class="placeholder" style="background:linear-gradient(135deg,#3a1c71,#1f1f3a)">SEC</div>
-          </div>
-          <div class="j-card-info">
-            <span class="label">Security</span>
-            <h3>Small business cybersecurity in Ireland: what actually matters in 2026</h3>
-            <p>Most writing about small business cybersecurity in Ireland follows a formula: frightening statistic, list of twenty things you must do, invitation to buy something.</p>
-            <div class="j-card-meta"><span>2026-02-14</span><span>8 min read</span></div>
-          </div>
-        </a>
-        <a class="j-card reveal" href="journal/why-hand-coded-websites-beat-wordpress.html">
-          <div class="j-card-img">
-            <div class="placeholder" style="background:linear-gradient(135deg,#1f1f3a,#0e0e12)">&lt;/&gt;</div>
-          </div>
-          <div class="j-card-info">
-            <span class="label">Engineering</span>
-            <h3>Why hand-coded websites beat WordPress for business</h3>
-            <p>WordPress powers roughly 43% of the web.</p>
-            <div class="j-card-meta"><span>2026-03-09</span><span>7 min read</span></div>
-          </div>
-        </a>
-        <a class="j-card reveal" href="cases/2026-slamen-carpentry.html">
-          <div class="j-card-img"><img src="images/case_15_slamen.jpg" alt="Slamen Carpentry"></div>
-          <div class="j-card-info">
-            <span class="label case-label">Case Study</span>
-            <h3>Slamen Carpentry</h3>
-            <p>Roscommon's leading builder is moving from word-of-mouth-only to a site built to dominate local search — currently in development.</p>
-            <div class="j-card-meta"><span>2026</span><span>Construction / Ireland</span></div>
-          </div>
-        </a>
-        <a class="j-card reveal" href="cases/2024-securecloud.html">
-          <div class="j-card-img"><img src="images/case_13_securecloud.jpg" alt="SecureCloud Audit Platform"></div>
-          <div class="j-card-info">
-            <span class="label case-label">Case Study</span>
-            <h3>SecureCloud Audit Platform</h3>
-            <p>A security startup with a brilliant scanner and an embarrassing demo screen got a dashboard worthy of its engine — 97 Lighthouse, 10,000 findings, zero stutter.</p>
-            <div class="j-card-meta"><span>2024</span><span>Cybersecurity SaaS</span></div>
-          </div>
-        </a>
-        <a class="j-card reveal" href="cases/2021-meridian-capital.html">
-          <div class="j-card-img"><img src="images/case_10_meridian.jpg" alt="Meridian Capital"></div>
-          <div class="j-card-info">
-            <span class="label case-label">Case Study</span>
-            <h3>Meridian Capital</h3>
-            <p>A Dublin fintech needed to convert high-net-worth visitors into qualified investor leads — at 6.4% conversion, the funnel outperforms the industry three-to-one.</p>
-            <div class="j-card-meta"><span>2021</span><span>Fintech</span></div>
-          </div>
-        </a>
+      <a class="j-card reveal" href="journal/how-much-does-a-website-cost-ireland.html">
+        <div class="j-card-img">
+          <img src="assets/v38/art/journal-article-cost-960.webp" width="960" height="540" alt="" decoding="async">
+        </div>
+        <div class="j-card-info">
+          <span class="label">Pricing</span>
+          <h3>How much does a website cost in Ireland?</h3>
+          <p>Compare a one-page launch with a five-page site. See how hosting and support change the first-year total.</p>
+          <div class="j-card-meta"><span>28 Dec 2026</span><span>3 min read</span></div>
+        </div>
+      </a>
+      <a class="j-card reveal" href="journal/small-business-cybersecurity-ireland.html">
+        <div class="j-card-img">
+          <img src="assets/v38/art/journal-article-security-960.webp" width="960" height="540" alt="" decoding="async">
+        </div>
+        <div class="j-card-info">
+          <span class="label">Security</span>
+          <h3>A security checklist for small businesses in Ireland</h3>
+          <p>Find out who controls your domain and inbox, check a backup and decide when an application review would help.</p>
+          <div class="j-card-meta"><span>28 Dec 2026</span><span>3 min read</span></div>
+        </div>
+      </a>
+      <a class="j-card reveal" href="journal/why-hand-coded-websites-beat-wordpress.html">
+        <div class="j-card-img">
+          <img src="assets/v38/art/journal-article-web-960.webp" width="960" height="540" alt="" decoding="async">
+        </div>
+        <div class="j-card-info">
+          <span class="label">Engineering</span>
+          <h3>Custom website or WordPress? Start with the next edit.</h3>
+          <p>Use a real publishing task to compare editing, maintenance and handover before you choose a platform.</p>
+          <div class="j-card-meta"><span>28 Dec 2026</span><span>3 min read</span></div>
+        </div>
+      </a>
     </div>
-
     <div class="drafting reveal">
-      <h2 class="display" style="font-size:1.4rem;margin-bottom:24px">In drafting</h2>
-      <div class="draft-item"><span class="draft-tag">DRAFT</span><p>What a €1,500 audit actually finds</p></div>
-      <div class="draft-item"><span class="draft-tag">DRAFT</span><p>The $3.31M mistake: breach economics for a 20-person firm</p></div>
-      <div class="draft-item"><span class="draft-tag">DRAFT</span><p>Hand-coded vs page builders: the maintenance bill nobody shows you</p></div>
-      <p class="draft-note">// announced, not scheduled — published when they are ready, not to fill a calendar</p>
+      <h2 class="display" style="font-size:1.4rem;margin-bottom:24px">From the portfolio</h2>
+      <div class="journal-grid">
+      <a class="j-card reveal" href="cases/2025-atlas-construction.html">
+        <div class="j-card-img"><img src="assets/v17-previews/atlas-overview.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""></div>
+        <div class="j-card-info">
+          <span class="label case-label">Client project</span>
+          <h3>Atlas Construction</h3>
+          <p>How a visitor’s region and choice of service determine which depot handles a quote request.</p>
+          <div class="j-card-meta"><span>Construction</span></div>
+        </div>
+      </a>
+      <a class="j-card reveal" href="cases/2024-securecloud.html">
+        <div class="j-card-img"><img src="assets/v17-previews/securecloud-overview.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""></div>
+        <div class="j-card-info">
+          <span class="label case-label">Independent concept</span>
+          <h3>SecureCloud</h3>
+          <p>Explore a dashboard concept that takes a reader from a list of findings to a report.</p>
+          <div class="j-card-meta"><span>Product design</span></div>
+        </div>
+      </a>
+      <a class="j-card reveal" href="cases/2026-slamen-carpentry.html">
+        <div class="j-card-img"><img src="assets/v17-previews/slamen-overview.webp" width="1440" height="1000" loading="lazy" decoding="async" alt=""></div>
+        <div class="j-card-info">
+          <span class="label case-label">In development</span>
+          <h3>Slamen Carpentry</h3>
+          <p>A preview of how a Roscommon carpenter could show a renovation from the first cut to the finished room.</p>
+          <div class="j-card-meta"><span>Carpentry</span></div>
+        </div>
+      </a>
+      </div>
+      <p class="draft-note"><a href="work.html" style="color:var(--violet)">Browse all projects, concepts and training →</a></p>
     </div>
-
     <div class="cta-panel reveal">
-      <span class="label">// reading is free — knowing your number costs two minutes</span>
-      <h2 class="display">Enough notes. Get the figure.</h2>
+      <span class="label">// Project estimates</span>
+      <h2 class="display">What are you planning?</h2>
       <div class="cta-btns">
-        <a class="btn btn-primary" href="index.html#pricing">Configure your project &rarr;</a>
-        <a class="btn btn-ghost" href="security.html#configure">Configure your audit &rarr;</a>
+        <a class="btn btn-primary" href="./#pricing">Estimate a website →</a>
+        <a class="btn btn-ghost" href="security.html#configure">Estimate a security review →</a>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="logo">Bureau<span>Null</span></a>
-        <p>A small, senior team designing, hand-coding and security-testing websites for clients worldwide. Serious goals, serious budgets — available anywhere.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <a href="index.html">Home</a>
-        <a href="work.html">Work</a>
-        <a href="about.html">About</a>
-        <a href="index.html#pricing">Pricing</a>
-        <a href="security.html">Security</a>
-        <a href="journal.html">Journal</a>
-        <a href="careers.html">Careers</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="policies.html#terms">Terms of Service</a>
-        <a href="policies.html#payment">Payment Terms</a>
-        <a href="policies.html#refund">Refund Policy</a>
-        <a href="policies.html#privacy">Privacy Policy</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <a href="mailto:hello@bureaunull.com">hello@bureaunull.com</a>
-        <a href="index.html#contact">Contact form</a>
-        <span style="color:var(--dim);font-size:.85rem;display:block;margin-top:8px">Response within 4 working hours. Worldwide.</span>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 Bureau Null. All rights reserved.</div>
-      <div>No cookies · No trackers · No ads &nbsp;·&nbsp; ~$ exit 0</div>
-    </div>
-  </div>
-</footer>
+</main><footer class="b-footer"><div class="b-inner"><div><a class="b-logo" href="./" aria-label="Bureau Null home"><img src="favicon.svg" width="32" height="32" alt="">Bureau<span>Null</span></a><p>Independent web design and security reviews.<br>Ireland · Available worldwide.</p><a class="b-mail" href="mailto:hello@bureaunull.com">hello@bureaunull.com</a></div>
+<div><b>Explore</b><a href="work.html">Work</a><a href="./#pricing">Website pricing</a><a href="security.html">Security</a><a href="journal.html">Journal</a></div>
+<div><b>Studio</b><a href="about.html">About Robert</a><a href="careers.html">Collaborate</a><a href="https://www.linkedin.com/in/rjurkevich/">LinkedIn ↗</a><a href="./#contact">Contact</a></div>
+<div><b>Policies</b><a href="policies.html#terms">Terms</a><a href="policies.html#payment">Payment</a><a href="policies.html#refund">Refunds</a><a href="policies.html#privacy">Privacy</a></div>
+</div><div class="b-baseline"><span>© 2026 Bureau Null</span><a href="#main">Back to top ↑</a></div></footer>
 
-<script>
-const reveals = document.querySelectorAll('.reveal');
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
-}, {threshold: .1});
-reveals.forEach(el => obs.observe(el));
-</script>
 
-<script src="brand.js"></script>
+
+
 
 <!-- BN/SYSLOG :: notes from the terminal. you are reading between them. :: NfdGgz :: walk the path a client walks — the journey is the order -->
-</body>
+<script src="brand.js" defer></script></body>
 </html>

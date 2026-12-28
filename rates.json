@@ -1,0 +1,71 @@
+{
+  "version": "2026.12",
+  "packages": {
+    "sprint": 450,
+    "foundation": 2200,
+    "professional": 4600,
+    "elite": 7800
+  },
+  "extras": {
+    "pages": 220,
+    "articles": 160,
+    "motion": 900,
+    "audit": 1500,
+    "hosting": 650
+  },
+  "care": {
+    "none": 0,
+    "monitor": 150,
+    "grow": 450,
+    "command": 950
+  },
+  "security": {
+    "wast": 1500,
+    "manual": 2700,
+    "osint": 600,
+    "full": 3300
+  },
+  "options": {
+    "targets": 250,
+    "report": 450,
+    "retest": 900,
+    "priority": 300
+  },
+  "conditions": {
+    "motionIncluded": [
+      "elite"
+    ],
+    "hostingIncluded": [
+      "monitor",
+      "grow",
+      "command"
+    ],
+    "repeatEligible": [
+      "wast"
+    ],
+    "maxPages": 20,
+    "maxArticles": 20,
+    "maxTargets": 10,
+    "supportDays": {
+      "sprint": 30,
+      "foundation": 30,
+      "professional": 60,
+      "elite": 90
+    },
+    "includedPages": {
+      "sprint": 1,
+      "foundation": 5,
+      "professional": 8,
+      "elite": 12
+    },
+    "includedArticles": {
+      "sprint": 0,
+      "foundation": 0,
+      "professional": 3,
+      "elite": 5
+    },
+    "depositPercent": 50,
+    "sprintHours": 48,
+    "quoteDays": 14
+  }
+}

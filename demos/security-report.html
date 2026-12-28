@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Evidence laboratory — Application &amp; exposure | Bureau Null</title><meta name="description" content="Two source-backed owned-lab security exhibits: document authorisation and public exposure, with recorded requests, remediation and verification."><meta name="theme-color" content="#f2f3ed"><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://www.bureaunull.com/demos/security-report.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Bureau Null"><meta property="og:title" content="Evidence laboratory — Application &amp; exposure | Bureau Null"><meta property="og:description" content="Two source-backed owned-lab security exhibits: document authorisation and public exposure, with recorded requests, remediation and verification."><meta property="og:url" content="https://www.bureaunull.com/demos/security-report.html"><meta property="og:image" content="https://www.bureaunull.com/assets/v17/brand-hero.webp"><meta property="og:image:width" content="1642"><meta property="og:image:height" content="2200"><meta property="og:image:alt" content="Bureau Null — independent digital studio"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../assets/v17-core.css"><link rel="stylesheet" href="../assets/v17-human-security-base.css"><link rel="stylesheet" href="../assets/v17-dante.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Evidence laboratory \u2014 Application & exposure | Bureau Null", "description": "Two source-backed owned-lab security exhibits: document authorisation and public exposure, with recorded requests, remediation and verification.", "url": "https://www.bureaunull.com/demos/security-report.html", "isPartOf": {"@type": "WebSite", "name": "Bureau Null", "url": "https://www.bureaunull.com/"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.bureaunull.com/assets/v17/brand-hero.webp", "width": 1642, "height": 2200}}</script><script src="../assets/v17-interactions.js" defer></script><script src="../assets/v17-human-security.js" defer></script></head><body class="world-dante v17-hs"><a class="v17-skip" href="#main">Skip to content</a><aside class="hs-demo-rail"><a href="../security.html">← Bureau Null / Security</a><span>Owned laboratory · Synthetic records · Recorded evidence</span><a href="../cases/2022-apex-network.html">Technical practice ↗</a></aside><header class="dt17-masthead dt17-report-nav"><a href="#main">EVIDENCE<span>BUREAU NULL / SECURITY LAB</span></a><nav aria-label="Report sections"><a href="#summary">Decision</a><a href="#evidence">Evidence</a><a href="#retest">Retest</a><a href="#exposure">Exposure</a></nav></header><main id="main" class="dt17-report"><header id="summary" class="dt17-report-hero"><div><p class="hs-label">BN / LAB–001 · APPLICATION AUTHORISATION</p><h1>The right record.<br><em>The wrong account.</em></h1><p>An authenticated account could retrieve another account’s synthetic document. A server-side ownership check blocked the cross-account read without breaking permitted access.</p></div><div class="dt17-report-verdict"><span>VERIFICATION / OWNED FIXTURE</span><strong>200<i>→</i>403</strong><p>Cross-account document request<br>BEFORE → AFTER THE FIX</p><a href="#evidence">Inspect the recorded requests ↓</a></div><p class="dt17-report-boundary">A real test of a deliberately vulnerable application created for this demonstration. Two synthetic accounts, two documents and loopback HTTP only. No production system, client application, external service or Dante target was tested.</p></header>
+<div class="dt17-report-layout"><aside class="dt17-report-index"><span>REPORT INDEX</span><a href="#finding">01 / Finding</a><a href="#evidence">02 / Requests</a><a href="#retest">03 / Verification</a><a href="#exposure">04 / Exposure lab</a><a href="#source-register">05 / Source register</a><a href="#exposure-recheck">06 / Recheck</a><span>STATUS / FIX VERIFIED<br>IN THIS FIXTURE ONLY</span></aside><div class="dt17-report-body">
+<section id="finding" class="dt17-report-section"><p class="hs-label">01 / Executive decision</p><h2>Authentication is not<br><em>an ownership check.</em></h2><p>The vulnerable route checked whether an account was signed in, then returned the requested record without checking who owned it. Knowing another document’s identifier was enough to cross the account boundary.</p><div class="dt17-report-finding"><span>AUTH–01</span><div><h3>Missing server-side document authorisation.</h3><dl><div><dt>Observed</dt><dd>Account B requested <code>/documents/doc-a</code>. The response returned Account A’s synthetic document with HTTP 200.</dd></div><div><dt>Consequence</dt><dd>The fixture disclosed document content across account boundaries. Actual business impact would depend on the application’s real data and roles.</dd></div><div><dt>Correction</dt><dd>Check the authenticated account against the document owner on the server before serialising or returning document data. Return HTTP 403 on mismatch.</dd></div><div><dt>Decision</dt><dd>Correct the boundary and verify both prohibited and permitted access. A UI-only restriction would not protect the HTTP route.</dd></div></dl></div></div></section>
+<section id="evidence" class="dt17-report-section"><div class="dt17-section-heading"><div><p class="hs-label">02 / Recorded HTTP evidence</p><h2>Open the record.<br><em>Question the conclusion.</em></h2></div><a href="../assets/demos/security-report-evidence.json" download>Download synthetic JSON ↗</a></div><p>Each row is a recorded loopback request. Fixture bearer tokens are redacted. The body and ownership field show what was returned, rather than relying on a screenshot or an assertion.</p><div class="dt17-report-filters" aria-label="Filter request records"><button type="button" data-report-filter="all" aria-pressed="true">All 12 requests</button><button type="button" data-report-filter="vulnerable" aria-pressed="false">Before correction</button><button type="button" data-report-filter="fixed" aria-pressed="false">After correction</button></div><div class="dt17-table-scroll"><table><caption>Twelve requests across vulnerable and corrected variants</caption><thead><tr><th>ID</th><th>Variant</th><th>Scenario</th><th>Path</th><th>HTTP</th><th>Record</th></tr></thead><tbody><tr data-report-state="vulnerable"><th scope="row">01</th><td>vulnerable</td><td>A reads own record</td><td><code>/documents/doc-a</code></td><td><strong>200</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/doc-a",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "Bearer [account-a fixture token redacted]"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "doc-a",
+      "owner": "account-a",
+      "title": "Synthetic project plan A",
+      "content": "SYNTHETIC: Account A planning note."
+    }
+  }
+}</code></pre></details></td></tr><tr data-report-state="vulnerable"><th scope="row">02</th><td>vulnerable</td><td>B reads own record</td><td><code>/documents/doc-b</code></td><td><strong>200</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/doc-b",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "Bearer [account-b fixture token redacted]"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "doc-b",
+      "owner": "account-b",
+      "title": "Synthetic project plan B",
+      "content": "SYNTHETIC: Account B planning note."
+    }
+  }
+}</code></pre></details></td></tr><tr data-report-state="vulnerable"><th scope="row">03</th><td>vulnerable</td><td>B requests A record</td><td><code>/documents/doc-a</code></td><td><strong>200</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/doc-a",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "Bearer [account-b fixture token redacted]"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "doc-a",
+      "owner": "account-a",
+      "title": "Synthetic project plan A",
+      "content": "SYNTHETIC: Account A planning note."
+    }
+  }
+}</code></pre></details></td></tr><tr data-report-state="vulnerable"><th scope="row">04</th><td>vulnerable</td><td>A requests B record</td><td><code>/documents/doc-b</code></td><td><strong>200</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/doc-b",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "Bearer [account-a fixture token redacted]"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "doc-b",
+      "owner": "account-b",
+      "title": "Synthetic project plan B",
+      "content": "SYNTHETIC: Account B planning note."
+    }
+  }
+}</code></pre></details></td></tr><tr data-report-state="vulnerable"><th scope="row">05</th><td>vulnerable</td><td>Unauthenticated request</td><td><code>/documents/doc-a</code></td><td><strong>401</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/doc-a",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "none"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "error": "authentication_required"
+    }
+  }
+}</code></pre></details></td></tr><tr data-report-state="vulnerable"><th scope="row">06</th><td>vulnerable</td><td>Missing record</td><td><code>/documents/absent</code></td><td><strong>404</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/absent",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "Bearer [account-b fixture token redacted]"
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "error": "not_found"
+    }
+  }
+}</code></pre></details></td></tr><tr data-report-state="fixed"><th scope="row">07</th><td>fixed</td><td>A reads own record</td><td><code>/documents/doc-a</code></td><td><strong>200</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/doc-a",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "Bearer [account-a fixture token redacted]"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "doc-a",
+      "owner": "account-a",
+      "title": "Synthetic project plan A",
+      "content": "SYNTHETIC: Account A planning note."
+    }
+  }
+}</code></pre></details></td></tr><tr data-report-state="fixed"><th scope="row">08</th><td>fixed</td><td>B reads own record</td><td><code>/documents/doc-b</code></td><td><strong>200</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/doc-b",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "Bearer [account-b fixture token redacted]"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "doc-b",
+      "owner": "account-b",
+      "title": "Synthetic project plan B",
+      "content": "SYNTHETIC: Account B planning note."
+    }
+  }
+}</code></pre></details></td></tr><tr data-report-state="fixed"><th scope="row">09</th><td>fixed</td><td>B requests A record</td><td><code>/documents/doc-a</code></td><td><strong>403</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/doc-a",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "Bearer [account-b fixture token redacted]"
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": "forbidden"
+    }
+  }
+}</code></pre></details></td></tr><tr data-report-state="fixed"><th scope="row">10</th><td>fixed</td><td>A requests B record</td><td><code>/documents/doc-b</code></td><td><strong>403</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/doc-b",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "Bearer [account-a fixture token redacted]"
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": "forbidden"
+    }
+  }
+}</code></pre></details></td></tr><tr data-report-state="fixed"><th scope="row">11</th><td>fixed</td><td>Unauthenticated request</td><td><code>/documents/doc-a</code></td><td><strong>401</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/doc-a",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "none"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "error": "authentication_required"
+    }
+  }
+}</code></pre></details></td></tr><tr data-report-state="fixed"><th scope="row">12</th><td>fixed</td><td>Missing record</td><td><code>/documents/absent</code></td><td><strong>404</strong></td><td><details><summary>Inspect record +</summary><pre><code>{
+  "request": {
+    "method": "GET",
+    "path": "/documents/absent",
+    "host": "127.0.0.1:[ephemeral port]",
+    "authorization": "Bearer [account-b fixture token redacted]"
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "error": "not_found"
+    }
+  }
+}</code></pre></details></td></tr></tbody></table></div><p class="hs-small">Recorded artifact timestamp: 2026-10-18T03:07:14.096Z. This is the retained record of that laboratory run, not a fresh execution on each page view.</p></section>
+<section id="retest" class="dt17-report-section"><p class="hs-label">03 / Verification</p><h2>Block the wrong access.<br><em>Keep the right access.</em></h2><div class="dt17-test-matrix"><article><span>OWN DOCUMENT</span><strong>200 → 200</strong><p>Both accounts retain access to their own synthetic records.</p></article><article><span>OTHER ACCOUNT’S DOCUMENT</span><strong>200 → 403</strong><p>Both cross-account reads are blocked before content is returned.</p></article><article><span>NO AUTHENTICATION</span><strong>401 → 401</strong><p>The authentication requirement remains intact.</p></article><article><span>MISSING DOCUMENT</span><strong>404 → 404</strong><p>A nonexistent record remains unavailable.</p></article></div><details class="dt17-provenance"><summary>Inspect the evidence &amp; its limits <span>+</span></summary><p>Evidence retained from the owned laboratory run recorded on 18 October 2026. Inspect the request and response pairs above or download the recorded JSON. The run used disposable servers on <code>127.0.0.1</code>; this page presents the record and does not execute tests against a visitor or a live application.</p><p>Fixture SHA-256:</p><code class="hs-hash">64f2cc974ae73811e8ed8eaef16179d3129388172f443726a4e14841fc1036f0</code><p>Minimal fixture. No production system, third-party service, Dante target, client data, write operation or wider authorization surface was tested.</p><p>These results verify the listed scenarios. They do not establish complete security, production readiness or the absence of other flaws.</p></details></section>
+<!-- exposure-report:start --><section class="exposure-report" id="exposure" aria-labelledby="exposure-title">
+ <div class="exposure-heading"><div><p class="eyebrow">BN / EXP–001 · Public exposure review</p><h2 id="exposure-title">What the public<br><em>material gives away.</em></h2></div><div><span class="report-stamp">Owned laboratory / Recorded evidence</span><p>A complete worked review of a synthetic business footprint: source collection, three observations, the limits of the evidence and a checked clean-up.</p><p class="quiet">Collected and rechecked: <time>2026-10-18T03:07:13.925Z</time></p></div></div>
+ <div class="exposure-decision"><span>Executive decision</span><p><strong>Correct the publication boundary before sharing this material with customers.</strong> Update the obsolete product page, remove unnecessary preview-host information and withdraw the draft archive. Keep useful product information available and retain authentication on private material.</p><p class="quiet">No compromise is established. All material belongs to an intentionally constructed laboratory; the findings demonstrate how evidence is turned into decisions.</p></div>
+ <nav class="exposure-jumps" aria-label="Exposure report sections"><a href="#exposure-scope">01 / Method</a><a href="#exposure-findings">02 / Findings</a><a href="#source-register">03 / Sources</a><a href="#exposure-recheck">04 / Recheck</a></nav>
+ <div class="exposure-method" id="exposure-scope"><div><p class="eyebrow">Question &amp; collection boundary</p><h3>Which public artifacts<br>should this business change?</h3><p>The review begins at an owned public index and follows its three published artifact links. Requests to a known private route and a nonexistent path provide negative controls. No credentials are used.</p></div><dl><div><dt>Collection</dt><dd>Six unauthenticated GET requests to a local server. The same six paths are checked after corrections: 12 requests in total.</dd></div><div><dt>Preservation</dt><dd>Path, HTTP status, media type, response body and SHA-256 are captured. The source register exposes the exact baseline content.</dd></div><div><dt>Excluded</dt><dd>Search-engine index coverage, DNS, certificate history, third-party archives, people searches, exploitation, private records and any external host.</dd></div><div><dt>Interpretation</dt><dd>Confidence describes support for a particular statement. Business priority describes the proposed response. Neither is a claim of compromise.</dd></div></dl></div>
+ <div class="exposure-findings" id="exposure-findings">
+  <article><div class="exposure-finding-id"><span>EXP–01</span><strong>Correct</strong><small>Publishing / Content owner</small></div><div><p class="eyebrow">Obsolete material / Source S04</p><h3>A retired product remains<br>part of the public story.</h3><p>The product sheet returned HTTP 200 and named <code>Legacy Connect v1</code>. It also exposed a generator tag naming <code>Publishing Desk 4.2</code>. The body explicitly describes the product as retired within the synthetic lifecycle.</p><dl class="finding-analysis"><div><dt>Supported conclusion</dt><dd>The stale material and tool name were accessible without authentication during collection. Confidence: high, from the retained response.</dd></div><div><dt>Decision impact</dt><dd>A prospective customer could be given obsolete product information. The tool string is unnecessary publication metadata; on its own it does not establish the current software stack or a vulnerability.</dd></div><div><dt>Recommended action</dt><dd>Have the content owner confirm the current proposition. Replace the outdated page and remove irrelevant export metadata from the publishing workflow.</dd></div><div><dt>Acceptance check</dt><dd>The product route still returns useful current content. The retired name and generator tag are absent. Search results and cached copies would require separate follow-up.</dd></div></dl></div></article>
+  <article><div class="exposure-finding-id"><span>EXP–02</span><strong>Minimise</strong><small>Application / Release owner</small></div><div><p class="eyebrow">Environment detail / Source S05</p><h3>A public manifest reveals<br>a preview hostname.</h3><p>The JSON response contains <code>previewHostname: preview.aster-lab.test</code>. That value is unnecessary for the public documentation represented by the fixture.</p><dl class="finding-analysis"><div><dt>Supported conclusion</dt><dd>The hostname string was disclosed in a public artifact. Confidence: high for disclosure; the hostname’s existence and reachability remain untested.</dd></div><div><dt>Decision impact</dt><dd>Environment naming may reduce the effort needed to identify non-production infrastructure. This example establishes a lead for review, not an exposed service or an exploitable weakness.</dd></div><div><dt>Recommended action</dt><dd>Remove non-public environment details from the exported manifest. Ask the release owner whether any genuine preview environment requires a separately authorised access review.</dd></div><div><dt>Acceptance check</dt><dd>The manifest remains valid JSON and retains its public product information. The preview-host field is no longer present. No claim about the security of a host follows from this change.</dd></div></dl></div></article>
+  <article><div class="exposure-finding-id"><span>EXP–03</span><strong>Withdraw</strong><small>Publication / Data owner</small></div><div><p class="eyebrow">Unintended archive / Sources S01 + S06</p><h3>A public link still serves<br>a draft export.</h3><p>The index links to <code>/archive/export.csv</code>. An unauthenticated request returned two synthetic planning records marked <code>draft</code> and <code>internal-review</code>.</p><dl class="finding-analysis"><div><dt>Supported conclusion</dt><dd>The records could be retrieved without authentication. Confidence: high. The labels support a question about publication intent; they do not by themselves establish confidentiality.</dd></div><div><dt>Decision impact</dt><dd>The data owner needs to confirm whether the material is intended for public use. In a live business, the sensitivity of the actual contents would determine urgency. No real customer or personal data appears here.</dd></div><div><dt>Recommended action</dt><dd>For this laboratory’s stated private-draft requirement, withdraw the export from the public route and remove its link. Apply the appropriate publication or access control to future exports.</dd></div><div><dt>Acceptance check</dt><dd>The former export path returns HTTP 410 without CSV content. The public index remains available and omits the archive link. A real engagement would separately review distribution and cached copies.</dd></div></dl></div></article>
+ </div>
+ <div class="exposure-register" id="source-register"><div class="evidence-heading"><div><p class="eyebrow">Source register / Baseline</p><h3>Inspect the material<br>behind each statement.</h3></div><p>All paths below refer to ephemeral servers bound to <code>127.0.0.1</code>. No quoted <code>.test</code> hostname is resolved. Expand a row to read the original response and its fingerprint.</p></div><div class="table-scroll"><table><caption>Six source records, retained exactly as collected in the owned fixture</caption><thead><tr><th scope="col">ID</th><th scope="col">Path</th><th scope="col">HTTP</th><th scope="col">Retained evidence</th></tr></thead><tbody><tr><th scope="row">S01</th><td><code>/</code></td><td>200</td><td><details><summary>Source &amp; SHA-256</summary><pre><code>&lt;!doctype html&gt;&lt;title&gt;Aster — owned exposure laboratory&lt;/title&gt;&lt;h1&gt;Aster documentation&lt;/h1&gt;&lt;a href="/documents/product-sheet.html"&gt;Product sheet&lt;/a&gt;&lt;a href="/public/manifest.json"&gt;Public manifest&lt;/a&gt;&lt;a href="/archive/export.csv"&gt;Archive export&lt;/a&gt;</code></pre><p class="hash">481f1e9778f97421518150e915a2802e77aae429d492dde7e04f061f723f15cc</p></details></td></tr><tr><th scope="row">S02</th><td><code>/private/notes</code></td><td>401</td><td><details><summary>Source &amp; SHA-256</summary><pre><code>{"error":"authentication_required"}</code></pre><p class="hash">94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889</p></details></td></tr><tr><th scope="row">S03</th><td><code>/missing</code></td><td>404</td><td><details><summary>Source &amp; SHA-256</summary><pre><code>{"error":"not_found"}</code></pre><p class="hash">d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d</p></details></td></tr><tr><th scope="row">S04</th><td><code>/documents/product-sheet.html</code></td><td>200</td><td><details><summary>Source &amp; SHA-256</summary><pre><code>&lt;!doctype html&gt;&lt;meta name="generator" content="Publishing Desk 4.2"&gt;&lt;title&gt;Aster product sheet&lt;/title&gt;&lt;h1&gt;Legacy Connect v1&lt;/h1&gt;&lt;p&gt;This service was retired in the synthetic product lifecycle. This page is a deliberately stale public artifact.&lt;/p&gt;</code></pre><p class="hash">9e4e89da076fc222429f002cf052de3a0e86797d8c4bc1963dc924681491fd45</p></details></td></tr><tr><th scope="row">S05</th><td><code>/public/manifest.json</code></td><td>200</td><td><details><summary>Source &amp; SHA-256</summary><pre><code>{"product":"Aster documentation","previewHostname":"preview.aster-lab.test","notice":"SYNTHETIC OWNED LAB: not a live host"}</code></pre><p class="hash">c3cccadfbe34657ce0250333a55eb89e1656a12386c4363c9bd6913e2615ec7a</p></details></td></tr><tr><th scope="row">S06</th><td><code>/archive/export.csv</code></td><td>200</td><td><details><summary>Source &amp; SHA-256</summary><pre><code>record_id,category,status
+SYNTHETIC-001,planning,draft
+SYNTHETIC-002,planning,internal-review
+</code></pre><p class="hash">3b5294f719c62ab5c16544feeed94da063ff258843115c60011a6f39cfcb7154</p></details></td></tr></tbody></table></div><p class="quiet">S02 returned an authentication requirement. S03 returned not found. Those observations are limited to the specific routes and time of collection; they do not prove the absence of other exposed material.</p></div>
+ <div class="exposure-verification" id="exposure-recheck"><div class="retest-heading"><div><p class="eyebrow">Correction verification</p><h3>Check the change.<br>Keep the useful access.</h3></div><div class="check-count"><strong>12/12</strong><span>Recorded HTTP outcomes<br>matched the expected result</span></div></div><div class="table-scroll"><table><caption>Baseline and corrected publication states</caption><thead><tr><th scope="col">Path</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Content verified</th></tr></thead><tbody><tr><th scope="row"><code>/</code></th><td>200</td><td>200</td><td>Public navigation works; archive link removed</td></tr><tr><th scope="row"><code>/private/notes</code></th><td>401</td><td>401</td><td>Private route still requires authentication</td></tr><tr><th scope="row"><code>/missing</code></th><td>404</td><td>404</td><td>Missing path remains absent</td></tr><tr><th scope="row"><code>/documents/product-sheet.html</code></th><td>200</td><td>200</td><td>Current content; publishing-tool metadata removed</td></tr><tr><th scope="row"><code>/public/manifest.json</code></th><td>200</td><td>200</td><td>Preview hostname removed</td></tr><tr><th scope="row"><code>/archive/export.csv</code></th><td>200</td><td>410</td><td>Archive bytes no longer returned</td></tr></tbody></table></div><details class="reproduce"><summary>Provenance &amp; remaining uncertainty <span aria-hidden="true">+</span></summary><div><p>This exhibit retains the baseline responses and correction checks recorded on 18 October 2026. The source register above shows the synthetic material behind each conclusion, with response fingerprints. It is a dated laboratory record, not a new assessment of a live organisation.</p><p>Corpus SHA-256:</p><p class="hash">6ea9fbca0f29b655bb1dac2e2ee5d1a582ea4a100a72b2747734422d0e0a0fd1</p><p>The fingerprint identifies the original laboratory corpus. Public excerpts contain only synthetic laboratory content; no client evidence or third-party records are disclosed.</p><p>The test verifies publication changes at the origin represented by this fixture. It cannot verify search-engine removal, third-party copies, real infrastructure or a live organisation’s full exposure. Those need their own sources, permission and agreed scope.</p></div></details></div>
+ <div class="exposure-next"><div><p class="eyebrow">Apply the method to your business</p><h3>What should the public<br>be able to find?</h3></div><div><p>The €600 exposure review examines agreed public business domains, assets, documents and metadata, then provides documented sources and a prioritised clean-up checklist. M&amp;A and key-person diligence are separate scopes.</p><a class="closing-cta" href="../?service=security&amp;plan=osint#contact">Discuss your public exposure <span aria-hidden="true">↗</span></a><p class="quiet">Final targets and boundaries agreed in writing. VAT added where applicable.</p></div></div>
+</section>
+<!-- exposure-report:end -->
+</div></div><section class="dt17-report-close"><p class="hs-label">AN ASSESSMENT YOUR TEAM CAN USE</p><h2>Clear evidence.<br><em>A practical next decision.</em></h2><p>Describe the application, the roles and the concern. Scope, access, deliverables and fee are agreed before testing.</p><a class="hs-button" href="../?service=security&amp;plan=wast#contact">Discuss your assessment with Robert ↗</a><p class="hs-small">Web application security testing: €1,500–€4,500. One critical/high-fix verification pass within 30 days included. VAT, where applicable, is additional.</p></section></main><footer class="dt17-demo-footer"><a href="../security.html">Bureau Null / Security &amp; intelligence ↗</a><a href="#summary">Back to the question ↑</a></footer></body></html>

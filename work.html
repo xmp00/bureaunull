@@ -1,28 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Work — Bureau Null | Selected Projects 2010-2026</title>
-<meta name="description" content="16+ years of digital infrastructure. 50+ projects. From industrial chemical supply to cybersecurity dashboards.">
-<link rel="canonical" href="https://bureaunull.com/work.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Bureau Null">
-<meta property="og:title" content="Work — Bureau Null | Selected Projects 2010-2026">
-<meta property="og:description" content="16+ years of digital infrastructure. 50+ projects. From industrial chemical supply to cybersecurity dashboards.">
-<meta property="og:url" content="https://bureaunull.com/work.html">
-<meta property="og:image" content="https://bureaunull.com/images/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="624">
-<meta property="og:image:alt" content="Bureau Null — websites that win clients. Design, code, security.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Work — Bureau Null | Selected Projects 2010-2026">
-<meta name="twitter:description" content="16+ years of digital infrastructure. 50+ projects. From industrial chemical supply to cybersecurity dashboards.">
-<meta name="twitter:image" content="https://bureaunull.com/images/og.jpg">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <link rel="stylesheet" href="fonts/fonts.css">
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
 <style>
 :root{--void:#060608;--panel:#0e0e12;--border:#1e1e28;--text:#e8e8ec;--dim:#9a9aa8;--violet:#00e676;--terminal:#00e676;--caution:#00e676;--alert:#ff0040;}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -123,473 +121,451 @@ a.work-card .card-link{font-family:'JetBrains Mono',monospace;font-size:.78rem;c
 .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--border);font-size:.8rem;color:var(--dim);font-family:'JetBrains Mono',monospace;flex-wrap:wrap;gap:12px}
 @media(max-width:960px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
-</style>
-<link rel="stylesheet" href="brand.css">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "CollectionPage",
- "name": "Work — Bureau Null | Selected Projects 2010-2026",
- "description": "16+ years of digital infrastructure. 50+ projects. From industrial chemical supply to cybersecurity dashboards.",
- "url": "https://bureaunull.com/work.html"
+
+/* Work collection */
+.hero-work{padding:clamp(124px,11vw,165px) 0 30px}
+.hero-work .label{margin-bottom:16px}
+.work-intro{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.work-intro h1{font-size:clamp(2.8rem,6.5vw,5.6rem);margin-bottom:0}
+.work-intro h1 span{color:var(--terminal)}
+.work-intro p{max-width:490px;line-height:1.65;font-size:1rem;color:#b7b7c4}
+.work-filters[hidden],.work-collection[hidden]{display:none!important}
+.work-filters,.work-jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.work-filters button,.work-jumps a{background:transparent;color:var(--text);font:500 .84rem/1.4 'Inter',sans-serif;border:1px solid #43434f;border-radius:3px;padding:10px 16px;min-height:44px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.work-filters button span{font:400 .72rem 'JetBrains Mono',monospace;color:#b5b5c2;margin-left:8px}
+.work-filters button[aria-pressed=true]{background:var(--terminal);color:var(--void);border-color:var(--terminal);font-weight:650}
+.work-filters button[aria-pressed=true] span{color:inherit}
+.work-filters button:hover,.work-jumps a:hover{border-color:var(--terminal)}
+.work-list{padding:0}
+.work-collection{padding:26px 0 68px;border-top:1px solid #30303a;scroll-margin-top:102px;min-width:0}
+.work-section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-bottom:24px}
+.work-section-head h2{font-size:clamp(1.55rem,3vw,2.25rem)}
+.work-section-head p{max-width:600px;color:#b4b4c0;font-size:.94rem;line-height:1.6}
+.work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.work-collection[data-work-group=concept] .work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.work-collection[data-work-group=training] .work-grid{grid-template-columns:1fr}
+.work-card{min-width:0;display:flex;flex-direction:column;border-color:#282832;scroll-margin-block:115px 24px}
+.work-card:focus-within{opacity:1;transform:none;border-color:var(--terminal)}
+.work-card-img{aspect-ratio:1440/1000}
+.work-card-img img{object-fit:contain}
+.work-card:hover .work-card-img img{transform:scale(1.018)}
+.work-card-info{display:flex;flex-direction:column;flex:1;padding:clamp(18px,2vw,28px);min-width:0}
+.work-meta,.work-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 12px}
+.work-meta{font:400 .71rem/1.5 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#b5b5c3;margin-bottom:12px}
+.work-meta span:first-child{color:var(--terminal)}
+[data-work-kind=concept] .work-meta span:first-child{color:#c7c7d5}
+[data-work-kind=progress] .work-meta span:first-child{color:#ffd28d}
+[data-work-kind=training] .work-meta span:first-child{color:#9ed4fc}
+.work-card-info h3{font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.18;letter-spacing:-.025em;margin-bottom:10px;overflow-wrap:anywhere}
+.work-primary::after{content:"";position:absolute;inset:0;z-index:1}
+.work-primary:focus-visible{outline:none}
+.work-primary:focus-visible::after{outline:3px solid var(--terminal);outline-offset:-4px}
+.work-card-info p{font-size:.95rem;color:#b9b9c5;line-height:1.65;margin:0 0 22px;max-width:54ch}
+.work-actions{border-top:1px solid #2b2b35;padding-top:12px;margin-top:auto;font:400 .8rem/1.4 'JetBrains Mono',monospace}
+.work-read{color:var(--terminal)}
+.work-demo{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #4f4f59;border-radius:3px;min-height:44px;padding:9px 14px;transition:color .2s,border-color .2s}
+.work-demo:hover,.work-demo:focus-visible{border-color:var(--terminal);color:var(--terminal)}
+.work-end{padding:0 0 100px}
+.work-cta h2{margin:0 auto 16px;max-width:740px;text-wrap:balance}
+.work-cta p{margin:0 auto 24px;max-width:550px;color:#b9b9c5;line-height:1.6}
+.work-cta .btn{margin:4px;max-width:100%}
+@media(min-width:760px){
+ .work-card[data-work-kind=training]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+ .work-card[data-work-kind=training] .work-card-img{align-self:center}
+ .work-card[data-work-kind=training] .work-card-info{align-self:center;padding-inline:clamp(24px,4vw,64px)}
 }
-</script>
-</head>
-<body data-step="1">
+@media(max-width:1100px){
+ .work-collection[data-work-group=concept] .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .work-section-head{flex-direction:column}
+ .work-intro{gap:12px;flex-direction:column;align-items:flex-start}
+ .work-intro p,.work-section-head p{max-width:680px}
+}
+@media(max-width:760px){
+ .work-list .wrap,.hero-work .wrap,.work-end .wrap{padding-inline:clamp(16px,5vw,32px)}
+ .work-grid,.work-collection[data-work-group=concept] .work-grid{grid-template-columns:minmax(0,1fr)}
+ .work-filters,.work-jumps{margin-top:20px;gap:6px}
+ .work-filters button,.work-jumps a{font-size:.8rem;padding:8px 10px}
+ .work-filters button span{margin-left:4px;font-size:.69rem}
+ .work-meta{font-size:.69rem;gap:4px 8px}
+ .work-card-info p,.work-section-head p{font-size:.92rem}
+ .work-actions{font-size:.75rem;gap:8px}
+ .work-demo{padding-inline:10px}
+ .work-collection{padding:20px 0 44px}
+ .work-section-head{gap:8px;margin-bottom:16px}
+ .work-cta .btn{padding-inline:16px}
+}
+@media(max-width:385px){
+ .work-intro h1{font-size:clamp(2.2rem,11vw,2.6rem)}
+ .work-filters button span{display:none}
+ .work-card-info{padding:16px}
+ .work-meta{letter-spacing:.025em}
+ .work-actions{font-size:.72rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .work-card,.work-card-img img,.work-card:hover,.work-card:hover .work-card-img img{transition:none;transform:none}
+}
+@media print{
+ .work-filters,.work-jumps{display:none!important}
+ .work-collection[hidden]{display:block!important}
+ .work-card{break-inside:avoid;opacity:1;transform:none}
+}
+</style>
+<noscript><style>.work-card.reveal,.work-cta.reveal{opacity:1;transform:none}</style></noscript>
 
-<!--
-  ~$ ls /var/www/portfolio/
-  > 2010_nikachem/
-  > 2012_sti/
-  > 2013_atelier/
-  > 2015_volkova/
-  > 2016_nordstream/
-  > 2017_blackwood/
-  > 2018_axiom/
-  > 2019_cipher/
-  > 2020_vanguard/
-  > 2021_meridian/
-  > 2022_apex/
-  > 2023_horizon/
-  > 2024_securecloud/
-  > 2025_atlas/
-  > 2026_slamen/
-  > 2026_rovenia/
-  > 
-  ~$ du -sh /var/www/portfolio/
-  > 16+ years. 50+ deployments. 0 templates.
--->
 
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="logo">Bureau<span>Null</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="work.html">Work</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="index.html#pricing">Pricing</a></li>
-      <li><a href="security.html">Security</a></li>
-      <li><a href="journal.html">Journal</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-      <li><a class="nav-cta" href="index.html#pricing">Start a project</a></li>
-    </ul>
-  </div>
-</nav>
+<title>Web design portfolio &amp; interactive demos | Bureau Null</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="description" content="Explore client projects, independent concepts and hands-on demonstrations across construction, architecture, digital products and security."><meta name="theme-color" content="#070a0a"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Web design portfolio &amp; interactive demos | Bureau Null"><meta name="twitter:description" content="Explore client projects, independent concepts and hands-on demonstrations across construction, architecture, digital products and security."><meta name="twitter:image" content="https://www.bureaunull.com/assets/v17-previews/axiom-overview.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://www.bureaunull.com/work.html"><meta property="og:site_name" content="Bureau Null"><meta property="og:image" content="https://www.bureaunull.com/assets/v17-previews/axiom-overview.webp"><meta property="og:title" content="Web design portfolio &amp; interactive demos | Bureau Null"><meta property="og:description" content="Explore client projects, independent concepts and hands-on demonstrations across construction, architecture, digital products and security."><meta property="og:locale" content="en_IE"><link rel="canonical" href="https://www.bureaunull.com/work.html"><link rel="stylesheet" href="brand.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Web design portfolio & interactive demos | Bureau Null", "url": "https://www.bureaunull.com/work.html", "description": "Explore client projects, independent concepts and hands-on demonstrations across construction, architecture, digital products and security.", "image": "https://www.bureaunull.com/assets/v17-previews/axiom-overview.webp", "publisher": {"@type": "Organization", "@id": "https://www.bureaunull.com/#studio", "url": "https://www.bureaunull.com/", "name": "Bureau Null", "email": "hello@bureaunull.com", "logo": "https://www.bureaunull.com/favicon.svg"}, "isPartOf": {"@type": "WebSite", "url": "https://www.bureaunull.com/", "name": "Bureau Null"}}</script></head>
+<body class="b-shell b-work">
 
-<section class="hero-work step">
+<a href="#main" class="skip-link">Skip to content</a>
+<nav class="b-nav" id="nav" aria-label="Main"><div class="b-inner"><a class="b-logo" href="./" aria-label="Bureau Null home"><img src="favicon.svg" width="32" height="32" alt="">Bureau<span>Null</span></a>
+<div class="b-links"><a href="work.html" aria-current="page">Work</a><a href="./#pricing">Pricing</a><a href="security.html">Security</a><a href="about.html">About</a><a href="journal.html">Journal</a><a href="./#contact">Contact</a></div><a class="b-start" href="./#contact">Start a project ↗</a>
+<button id="menuToggle" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" type="button">Menu <span aria-hidden="true">☰</span></button></div>
+<dialog id="mobileMenu" aria-label="Site menu"><div class="b-menutop"><a class="b-logo" href="./" aria-label="Bureau Null home"><img src="favicon.svg" width="32" height="32" alt="">Bureau<span>Null</span></a><button id="closeMenu" type="button" aria-label="Close menu" autofocus>Close ×</button></div>
+<div class="b-mobilelinks"><a href="work.html" aria-current="page">Work</a><a href="./#pricing">Pricing</a><a href="security.html">Security</a><a href="about.html">About</a><a href="journal.html">Journal</a><a href="./#contact">Contact</a><a class="b-start" href="./#contact">Start a project ↗</a></div></dialog></nav>
+
+<main id="main" tabindex="-1"><section class="hero-work step">
   <div class="wrap">
-    <span class="label">/var/log/portfolio.log</span>
-    <h1 class="display">Selected work.<br>2010 — 2026.</h1>
-    <p>Every project here was built by hand, deployed with precision, and measured by the only metric that matters: did it make the client money?</p>
+    <span class="label">// Bureau Null   /   Portfolio</span>
+    <div class="work-intro">
+      <h1 class="display">Selected work<span>.</span></h1>
+      <p>Explore four client projects, two sites in development, nine independent concepts and a training lab. Read the story or try a demo.</p>
+    </div>
+    <div class="work-filters" hidden role="group" aria-label="Filter work by project type">
+        <button type="button" data-work-filter="all" aria-pressed="true" aria-controls="work-collection">All work <span>16</span></button>
+        <button type="button" data-work-filter="client" aria-pressed="false" aria-controls="work-collection">Client projects <span>04</span></button>
+        <button type="button" data-work-filter="progress" aria-pressed="false" aria-controls="work-collection">In development <span>02</span></button>
+        <button type="button" data-work-filter="concept" aria-pressed="false" aria-controls="work-collection">Independent concepts <span>09</span></button>
+        <button type="button" data-work-filter="training" aria-pressed="false" aria-controls="work-collection">Training <span>01</span></button>
+    </div>
+    <span id="work-count" class="visually-hidden" role="status" aria-atomic="true"></span>
+    <noscript><div class="work-jumps"><a href="#work-client">Client projects ↓</a> <a href="#work-progress">In development ↓</a> <a href="#work-concept">Independent concepts ↓</a> <a href="#work-training">Training ↓</a></div></noscript>
   </div>
 </section>
 
-<section class="step" style="padding-top:0">
+<section class="work-list step" id="work-collection" aria-label="Portfolio">
   <div class="wrap">
-    <div class="timeline">
-
-      <div class="year-group reveal">
-        <span class="year-label">2010</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2010-nikachem.html">
-            <div class="work-card-img">
-              <img src="images/case_01_nikachem.jpg" alt="NikaChem Distribution" width="1536" height="1024">
-            </div>
-            <div class="work-card-info">
-              <span class="label">B2B E-Commerce</span>
-              <h3>NikaChem Distribution</h3><span class="card-link">NikaChem B2B e-commerce case study &rarr;</span>
-              <p>Industrial chemical supply platform with wholesale pricing tiers, MSDS document management, and dealer locator.</p>
-              <div class="work-card-meta">
-                <span>Custom CMS</span>
-                <span>PHP</span>
-                <span>MySQL</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-dead"></span>Decommissioned 2018 — business pivoted to retail</div>
-            </div>
-          </a>
-        </div>
+    <div class="work-collection" data-work-group="client" id="work-client">
+      <div class="work-section-head">
+        <h2 class="display">Client projects</h2>
+        <p>These interactive reconstructions illustrate the original briefs. Client systems and confidential records stay private.</p>
       </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2012</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2012-sti.html">
-            <div class="work-card-img">
-              <img src="images/case_02_sti.jpg" alt="STI Group — FMCG distribution platform" width="1536" height="1024" loading="lazy" decoding="async">
+      <div class="work-grid">
+        <article class="work-card reveal" data-work-kind="client">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/atlas-overview.webp" width="1440" height="1000" alt="" fetchpriority="high" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Client project</span><span>Construction</span></div>
+            <h3><a class="work-primary" href="cases/2025-atlas-construction.html">Atlas Construction<span class="visually-hidden"> — read case study</span></a></h3>
+            <p>Choose a service and region to see how a quote request reaches the right one of three depots.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read case study →</span>
+              <a class="work-demo" href="demos/atlas.html" aria-label="Try demo for Atlas Construction">Try demo <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="work-card-info">
-              <span class="label">FMCG / Corporate</span>
-              <h3>STI Group</h3><span class="card-link">STI Group FMCG dealer portal case study &rarr;</span>
-              <p>Dual-purpose platform for a Chelyabinsk trading house. Public catalogue + password-protected dealer portal with real-time stock.</p>
-              <div class="work-card-meta">
-                <span>1C Integration</span>
-                <span>Dealer Portal</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-dead"></span>Dissolved 2019 — domain expired</div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="client">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/atelier-overview.webp" width="1440" height="1000" alt="" loading="eager" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Client project</span><span>Interior design</span></div>
+            <h3><a class="work-primary" href="cases/2013-atelier-mirage.html">Atelier Mirage<span class="visually-hidden"> — read case study</span></a></h3>
+            <p>Move through a Paris residence, inspect the material choices and browse a studio journal.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read case study →</span>
+              <a class="work-demo" href="demos/atelier.html" aria-label="Try demo for Atelier Mirage">Try demo <span aria-hidden="true">↗</span></a>
             </div>
-          </a>
-        </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="client">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/axiom-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Client project</span><span>Architecture</span></div>
+            <h3><a class="work-primary" href="cases/2018-axiom-architecture.html">Axiom Architecture<span class="visually-hidden"> — read case study</span></a></h3>
+            <p>Change the viewpoint and explore a section of a building in an interactive model study.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read case study →</span>
+              <a class="work-demo" href="demos/axiom.html" aria-label="Try demo for Axiom Architecture">Try demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="client">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/horizon-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Client project</span><span>Due diligence</span></div>
+            <h3><a class="work-primary" href="cases/2023-horizon-osint.html">Horizon OSINT<span class="visually-hidden"> — read case study</span></a></h3>
+            <p>Explore how public records can inform an acquisition decision using an illustrative research desk.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read case study →</span>
+              <a class="work-demo" href="demos/horizon.html" aria-label="Try demo for Horizon OSINT">Try demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
       </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2013</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2013-atelier-mirage.html">
-            <div class="work-card-img">
-              <img src="images/case_03_atelier.jpg" alt="Atelier Mirage" width="1536" height="1024" loading="lazy" decoding="async">
-            </div>
-            <div class="work-card-info">
-              <span class="label">Luxury Interior</span>
-              <h3>Atelier Mirage</h3><span class="card-link">Atelier Mirage luxury interior portfolio case study &rarr;</span>
-              <p>Parisian luxury interior studio. Editorial portfolio with French localization, press archive, and client mood boards.</p>
-              <div class="work-card-meta">
-                <span>Editorial</span>
-                <span>Paris</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-archive"></span>Merged 2020 — site archived</div>
-            </div>
-          </a>
-        </div>
+    </div>
+    <div class="work-collection" data-work-group="progress" id="work-progress">
+      <div class="work-section-head">
+        <h2 class="display">In development</h2>
+        <p>Two Irish businesses preparing to launch. The previews use illustrative artwork while work continues.</p>
       </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2015</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2015-volkova-photography.html">
-            <div class="work-card-img">
-              <div class="placeholder" style="background:linear-gradient(135deg,#2d1b2e,#1f1f3a)">KV</div>
+      <div class="work-grid">
+        <article class="work-card reveal" data-work-kind="progress">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/slamen-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>In development</span><span>Carpentry · Roscommon</span></div>
+            <h3><a class="work-primary" href="cases/2026-slamen-carpentry.html">Slamen Carpentry<span class="visually-hidden"> — see the brief</span></a></h3>
+            <p>Compare stages of a renovation and explore material details in the proposed project gallery.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">See the brief →</span>
+              <a class="work-demo" href="demos/slamen.html" aria-label="Try demo for Slamen Carpentry">Try demo <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="work-card-info">
-              <span class="label">Fine Art / Portrait</span>
-              <h3>Katerina Volkova Photography</h3><span class="card-link">Katerina Volkova photography portfolio case study &rarr;</span>
-              <p>Editorial portfolio with lazy-loading masonry grid, EXIF metadata display, and password-protected client galleries.</p>
-              <div class="work-card-meta">
-                <span>JavaScript</span>
-                <span>Gallery</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-archive"></span>Photographer relocated — archived</div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="progress">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/rovenia-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>In development</span><span>Home baking · Ireland</span></div>
+            <h3><a class="work-primary" href="cases/2026-roveniabakes.html">RoveniaBakes<span class="visually-hidden"> — see the brief</span></a></h3>
+            <p>Browse a seasonal menu and follow a customer’s order enquiry from the product to the baker.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">See the brief →</span>
+              <a class="work-demo" href="demos/rovenia.html" aria-label="Try demo for RoveniaBakes">Try demo <span aria-hidden="true">↗</span></a>
             </div>
-          </a>
-        </div>
+          </div>
+        </article>
       </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2016</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2016-nordstream-logistics.html">
-            <div class="work-card-img">
-              <img src="images/case_05_nordstream.jpg" alt="NordStream Logistics — freight platform" width="1536" height="1024" loading="lazy" decoding="async">
-            </div>
-            <div class="work-card-info">
-              <span class="label">Logistics / B2B</span>
-              <h3>NordStream Logistics</h3><span class="card-link">NordStream Logistics freight platform case study &rarr;</span>
-              <p>Baltic freight forwarder with route calculator, multi-language support, and third-party API integration for tracking.</p>
-              <div class="work-card-meta">
-                <span>API</span>
-                <span>Multi-language</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-active"></span>Active</div>
-            </div>
-          </a>
-        </div>
+    </div>
+    <div class="work-collection" data-work-group="concept" id="work-concept">
+      <div class="work-section-head">
+        <h2 class="display">Independent concepts</h2>
+        <p>Self-initiated studies with fictional briefs and sample data. Try the tools and forms inside each one.</p>
       </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2017</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2017-blackwood-estate.html">
-            <div class="work-card-img">
-              <img src="images/case_07_blackwood.jpg" alt="Blackwood Estate" width="1536" height="1024" loading="lazy" decoding="async">
+      <div class="work-grid">
+        <article class="work-card reveal" data-work-kind="concept">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/securecloud-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Independent concept</span><span>Product design</span></div>
+            <h3><a class="work-primary" href="cases/2024-securecloud.html">SecureCloud<span class="visually-hidden"> — read design notes</span></a></h3>
+            <p>Filter a sample queue of findings, inspect the evidence and prepare a report for handover.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read design notes →</span>
+              <a class="work-demo" href="concepts/securecloud.html" aria-label="Try demo for SecureCloud">Try demo <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="work-card-info">
-              <span class="label">Spirits / Brand</span>
-              <h3>Blackwood Estate</h3><span class="card-link">Blackwood Estate whisky brand case study &rarr;</span>
-              <p>Premium whisky brand with age-gate, stockist locator, tasting notes CMS, and limited-release countdown engine.</p>
-              <div class="work-card-meta">
-                <span>CMS</span>
-                <span>E-commerce</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-active"></span>Active</div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="concept">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/blackwood-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Independent concept</span><span>Hospitality</span></div>
+            <h3><a class="work-primary" href="cases/2017-blackwood-estate.html">Blackwood Estate<span class="visually-hidden"> — read design notes</span></a></h3>
+            <p>Explore a fictional coastal retreat, compare suite details and prepare a stay enquiry.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read design notes →</span>
+              <a class="work-demo" href="concepts/blackwood.html" aria-label="Try demo for Blackwood Estate">Try demo <span aria-hidden="true">↗</span></a>
             </div>
-          </a>
-        </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="concept">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/nordstream-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Independent concept</span><span>Logistics</span></div>
+            <h3><a class="work-primary" href="cases/2016-nordstream-logistics.html">NordStream Logistics<span class="visually-hidden"> — read design notes</span></a></h3>
+            <p>Choose a route and carry the shipment details into a downloadable freight brief.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read design notes →</span>
+              <a class="work-demo" href="concepts/nordstream.html" aria-label="Try demo for NordStream Logistics">Try demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="concept">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/cipher-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Independent concept</span><span>Healthcare</span></div>
+            <h3><a class="work-primary" href="cases/2019-cipher-medical.html">Cipher Medical<span class="visually-hidden"> — read design notes</span></a></h3>
+            <p>Read a first-visit guide and prepare a personal list of questions on your device.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read design notes →</span>
+              <a class="work-demo" href="concepts/cipher.html" aria-label="Try demo for Cipher Medical">Try demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="concept">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/volkova-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Independent concept</span><span>Photography</span></div>
+            <h3><a class="work-primary" href="cases/2015-volkova-photography.html">Katerina Volkova<span class="visually-hidden"> — read design notes</span></a></h3>
+            <p>Explore a photographic series and put together a brief for a new commission.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read design notes →</span>
+              <a class="work-demo" href="concepts/volkova.html" aria-label="Try demo for Katerina Volkova">Try demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="concept">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/meridian-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Independent concept</span><span>Finance</span></div>
+            <h3><a class="work-primary" href="cases/2021-meridian-capital.html">Meridian Capital<span class="visually-hidden"> — read design notes</span></a></h3>
+            <p>Read a fictional investment proposal from three perspectives and build a discussion outline.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read design notes →</span>
+              <a class="work-demo" href="concepts/meridian.html" aria-label="Try demo for Meridian Capital">Try demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="concept">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/vanguard-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Independent concept</span><span>Security advisory</span></div>
+            <h3><a class="work-primary" href="cases/2020-vanguard-wast.html">Vanguard Security<span class="visually-hidden"> — read design notes</span></a></h3>
+            <p>Try a consultancy website that helps a buyer define the scope of an assessment and inspect a sample report.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read design notes →</span>
+              <a class="work-demo" href="concepts/vanguard.html" aria-label="Try demo for Vanguard Security">Try demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="concept">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/nikachem-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Independent concept</span><span>Industrial supply</span></div>
+            <h3><a class="work-primary" href="cases/2010-nikachem.html">NikaChem Distribution<span class="visually-hidden"> — read design notes</span></a></h3>
+            <p>Filter a materials catalogue by use, compare product families and build a shortlist for an enquiry.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read design notes →</span>
+              <a class="work-demo" href="concepts/nikachem.html" aria-label="Try demo for NikaChem Distribution">Try demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card reveal" data-work-kind="concept">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/sti-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Independent concept</span><span>Engineering</span></div>
+            <h3><a class="work-primary" href="cases/2012-sti.html">STI Group<span class="visually-hidden"> — read design notes</span></a></h3>
+            <p>Choose an application, explore a structural system and carry that choice into a project brief.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read design notes →</span>
+              <a class="work-demo" href="concepts/sti.html" aria-label="Try demo for STI Group">Try demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
       </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2018</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2018-axiom-architecture.html">
-            <div class="work-card-img">
-              <img src="images/case_08_axiom.jpg" alt="Axiom Architecture" width="1184" height="864" loading="lazy" decoding="async">
-            </div>
-            <div class="work-card-info">
-              <span class="label">Architecture</span>
-              <h3>Axiom Architecture</h3><span class="card-link">Axiom Architecture 3D portfolio case study &rarr;</span>
-              <p>Architectural visualization firm with 3D project viewer, awards section, and international press coverage archive.</p>
-              <div class="work-card-meta">
-                <span>3D</span>
-                <span>WebGL</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-active"></span>Active</div>
-            </div>
-          </a>
-        </div>
+    </div>
+    <div class="work-collection" data-work-group="training" id="work-training">
+      <div class="work-section-head">
+        <h2 class="display">Training</h2>
+        <p>A record of professional practice in an authorised training environment.</p>
       </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2019</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2019-cipher-medical.html">
-            <div class="work-card-img">
-              <div class="placeholder" style="background:linear-gradient(135deg,#1e3c72,#2a5298)">CM</div>
+      <div class="work-grid">
+        <article class="work-card reveal" data-work-kind="training">
+          <div class="work-card-img">
+            <img src="assets/v17-previews/dante-overview.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="work-card-info">
+            <div class="work-meta"><span>Training lab</span><span>Hack The Box</span></div>
+            <h3><a class="work-primary" href="cases/2022-apex-network.html">HTB Dante Pro Lab<span class="visually-hidden"> — read lab notes</span></a></h3>
+            <p>Explore a visual summary of Robert’s authorised training, completed on 25 May 2026.</p>
+            <div class="work-actions">
+              <span class="work-read" aria-hidden="true">Read lab notes →</span>
+              <a class="work-demo" href="demos/dante.html" aria-label="Try demo for HTB Dante Pro Lab">Try demo <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="work-card-info">
-              <span class="label">Healthcare</span>
-              <h3>Cipher Medical</h3><span class="card-link">Cipher Medical healthcare portal case study &rarr;</span>
-              <p>Healthcare portal with HIPAA-aligned structure, appointment booking, and patient document management.</p>
-              <div class="work-card-meta">
-                <span>Portal</span>
-                <span>Compliance</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-active"></span>Active</div>
-            </div>
-          </a>
-        </div>
+          </div>
+        </article>
       </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2020</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2020-vanguard-wast.html">
-            <div class="work-card-img">
-              <div class="placeholder" style="background:linear-gradient(135deg,#3a1c71,#d76d77)">VG</div>
-            </div>
-            <div class="work-card-info">
-              <span class="label">Security Audit</span>
-              <h3>Vanguard Security (WAST)</h3><span class="card-link">Vanguard WAST security audit case study &rarr;</span>
-              <p>First external Web Application Security Test. OWASP testing, CVSS scoring, and remediation roadmap.</p>
-              <div class="work-card-meta">
-                <span>OWASP</span>
-                <span>WAST</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-active"></span>Completed — annual retainer active</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <div class="reveal" style="margin-bottom:80px">
-        <div class="work-cta" style="padding:44px 32px">
-          <span class="label">// convinced already? the calendar fills first-come</span>
-          <a class="btn btn-primary" href="index.html#pricing">Configure your project &rarr;</a>
-        </div>
-      </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2021</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2021-meridian-capital.html">
-            <div class="work-card-img">
-              <img src="images/case_10_meridian.jpg" alt="Meridian Capital — fintech landing" width="1536" height="1024" loading="lazy" decoding="async">
-            </div>
-            <div class="work-card-info">
-              <span class="label">Fintech</span>
-              <h3>Meridian Capital</h3><span class="card-link">Meridian Capital fintech landing case study &rarr;</span>
-              <p>Fintech landing with trust signals, regulatory compliance copy, and lead qualification funnel.</p>
-              <div class="work-card-meta">
-                <span>Landing</span>
-                <span>Conversion</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-active"></span>Active</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2022</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2022-apex-network.html">
-            <div class="work-card-img">
-              <div class="placeholder" style="background:linear-gradient(135deg,#232526,#414345)">AX</div>
-            </div>
-            <div class="work-card-info">
-              <span class="label">Network Pentest</span>
-              <h3>Apex Network</h3><span class="card-link">Apex Network penetration test case study &rarr;</span>
-              <p>Network penetration test across segmented corporate network. 15 targets. Lateral movement. Privilege escalation.</p>
-              <div class="work-card-meta">
-                <span>Network</span>
-                <span>Pentest</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-active"></span>Completed — critical findings patched</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2023</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2023-horizon-osint.html">
-            <div class="work-card-img">
-              <div class="placeholder" style="background:linear-gradient(135deg,#000428,#004e92)">HZ</div>
-            </div>
-            <div class="work-card-info">
-              <span class="label">OSINT / Intelligence</span>
-              <h3>Horizon OSINT</h3><span class="card-link">Horizon OSINT investigation case study &rarr;</span>
-              <p>Corporate intelligence investigation from open sources. Due diligence report for M&A transaction.</p>
-              <div class="work-card-meta">
-                <span>OSINT</span>
-                <span>Intelligence</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-active"></span>Completed — report delivered</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2024</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2024-securecloud.html">
-            <div class="work-card-img">
-              <img src="images/case_13_securecloud.jpg" alt="SecureCloud" width="1184" height="864" loading="lazy" decoding="async">
-            </div>
-            <div class="work-card-info">
-              <span class="label">Cybersecurity SaaS</span>
-              <h3>SecureCloud Audit Platform</h3><span class="card-link">SecureCloud security SaaS dashboard case study &rarr;</span>
-              <p>Frontend for automated vulnerability scanner. Real-time CVSS dashboard, PDF report generator, multi-tenancy.</p>
-              <div class="work-card-meta">
-                <span>React</span>
-                <span>D3.js</span>
-                <span>97 Lighthouse</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-active"></span>Active</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2025</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2025-atlas-construction.html">
-            <div class="work-card-img">
-              <div class="placeholder" style="background:linear-gradient(135deg,#3d2b1f,#8b5a2b)">AC</div>
-            </div>
-            <div class="work-card-info">
-              <span class="label">Construction / UK</span>
-              <h3>Atlas Construction</h3><span class="card-link">Atlas Construction enterprise site case study &rarr;</span>
-              <p>24-page enterprise site for UK builder. Multi-location support, team profiles, and automated lead routing.</p>
-              <div class="work-card-meta">
-                <span>Enterprise</span>
-                <span>Lead Automation</span>
-              </div>
-              <div class="work-card-status"><span class="dot status-active"></span>Active</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <div class="year-group reveal">
-        <span class="year-label">2026</span>
-        <div class="work-grid">
-          <a class="work-card" href="cases/2026-roveniabakes.html">
-            <div class="work-card-img">
-              <img src="images/case_16_rovenia.jpg" alt="RoveniaBakes — craft home bakery storefront, Ireland" width="1536" height="1024" loading="lazy" decoding="async">
-            </div>
-            <div class="work-card-info">
-              <span class="label">Retail / Food — Ireland</span>
-              <h3>RoveniaBakes</h3><span class="card-link">RoveniaBakes craft bakery storefront case study &rarr;</span>
-              <p>Etsy-born home bakery going direct — warm, craft-first storefront in build.</p>
-              <div class="work-card-meta">
-                <span>E-commerce</span>
-                <span>Hand-coded</span>
-              </div>
-              <div class="work-card-status"><span class="dev-badge" style="margin-top:2px">IN DEVELOPMENT</span></div>
-            </div>
-          </a>
-          <a class="work-card" href="cases/2026-slamen-carpentry.html">
-            <div class="work-card-img">
-              <img src="images/case_15_slamen.jpg" alt="Slamen Carpentry" width="1536" height="1024" loading="lazy" decoding="async">
-            </div>
-            <div class="work-card-info">
-              <span class="label">Construction / Ireland</span>
-              <h3>Slamen Carpentry</h3><span class="card-link">Slamen Carpentry local SEO case study &rarr;</span>
-              <p>Premium digital presence for Roscommon's leading builder — WebGL galleries, before/after sliders, local SEO. Currently in build.</p>
-              <div class="work-card-meta">
-                <span>WebGL</span>
-                <span>Local SEO</span>
-                <span>Schema</span>
-              </div>
-              <div class="work-card-status"><span class="dev-badge" style="margin-top:2px">IN DEVELOPMENT</span></div>
-            </div>
-          </a>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
 
-<section style="padding-top:20px;padding-bottom:120px">
+<section class="work-end">
   <div class="wrap">
     <div class="work-cta reveal">
-      <span class="label">// your project</span>
-      <h2 class="display">Sixteen shown. Fifty-plus shipped. Yours could be next.</h2>
-      <a class="btn btn-primary" href="index.html#contact">Start a project &rarr;</a>
+      <span class="label">// Your project</span>
+      <h2 class="display">What should your customers be able to do?</h2>
+      <p>Tell us about the task or share a project from this page. We’ll use it to discuss the scope and price.</p>
+      <a class="btn btn-primary" href="./#contact">Discuss a project →</a>
+      <a class="btn" href="./#pricing">See website prices →</a>
     </div>
   </div>
 </section>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="logo">Bureau<span>Null</span></a>
-        <p>A small, senior team designing, hand-coding and security-testing websites for clients worldwide. Serious goals, serious budgets — available anywhere.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <a href="index.html">Home</a>
-        <a href="work.html">Work</a>
-        <a href="about.html">About</a>
-        <a href="index.html#pricing">Pricing</a>
-        <a href="security.html">Security</a>
-        <a href="journal.html">Journal</a>
-        <a href="careers.html">Careers</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="policies.html#terms">Terms of Service</a>
-        <a href="policies.html#payment">Payment Terms</a>
-        <a href="policies.html#refund">Refund Policy</a>
-        <a href="policies.html#privacy">Privacy Policy</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <a href="mailto:hello@bureaunull.com">hello@bureaunull.com</a>
-        <a href="index.html#contact">Contact form</a>
-        <span style="color:var(--dim);font-size:.85rem;display:block;margin-top:8px">Response within 4 working hours. Worldwide.</span>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 Bureau Null. All rights reserved.</div>
-      <div>No cookies · No trackers · No ads &nbsp;·&nbsp; ~$ exit 0</div>
-    </div>
-  </div>
-</footer>
+</main><footer class="b-footer"><div class="b-inner"><div><a class="b-logo" href="./" aria-label="Bureau Null home"><img src="favicon.svg" width="32" height="32" alt="">Bureau<span>Null</span></a><p>Independent web design and security reviews.<br>Ireland · Available worldwide.</p><a class="b-mail" href="mailto:hello@bureaunull.com">hello@bureaunull.com</a></div>
+<div><b>Explore</b><a href="work.html">Work</a><a href="./#pricing">Website pricing</a><a href="security.html">Security</a><a href="journal.html">Journal</a></div>
+<div><b>Studio</b><a href="about.html">About Robert</a><a href="careers.html">Collaborate</a><a href="https://www.linkedin.com/in/rjurkevich/">LinkedIn ↗</a><a href="./#contact">Contact</a></div>
+<div><b>Policies</b><a href="policies.html#terms">Terms</a><a href="policies.html#payment">Payment</a><a href="policies.html#refund">Refunds</a><a href="policies.html#privacy">Privacy</a></div>
+</div><div class="b-baseline"><span>© 2026 Bureau Null</span><a href="#main">Back to top ↑</a></div></footer>
+
+
 
 <script>
-const reveals = document.querySelectorAll('.reveal');
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
-}, {threshold: .1});
-reveals.forEach(el => obs.observe(el));
+(function(){
+  'use strict';
+  const bar = document.querySelector('.work-filters');
+  const groups = Array.from(document.querySelectorAll('[data-work-group]'));
+  const buttons = Array.from(document.querySelectorAll('[data-work-filter]'));
+  const status = document.getElementById('work-count');
+  if (!bar || !groups.length || !buttons.length || !status) return;
+  const known = new Set(groups.map(group => group.dataset.workGroup));
+  function show(key){
+    const filter = known.has(key) ? key : 'all';
+    let count = 0;
+    groups.forEach(group => {
+      group.hidden = filter !== 'all' && group.dataset.workGroup !== filter;
+      if (!group.hidden) count += group.querySelectorAll('[data-work-kind]').length;
+    });
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.workFilter === filter)));
+    status.textContent = count === 1 ? 'Showing one entry.' : 'Showing ' + count + ' entries.';
+  }
+  function readFilter(){
+    const current = new URL(window.location.href);
+    const jump = current.hash.replace(/^#work-/, '');
+    show(known.has(jump) ? jump : current.searchParams.get('show'));
+  }
+  buttons.forEach(button => button.addEventListener('click', function(){
+    const key = this.dataset.workFilter;
+    show(key);
+    try {
+      const current = new URL(window.location.href);
+      if (key === 'all') current.searchParams.delete('show');
+      else current.searchParams.set('show', key);
+      current.hash = '';
+      history.replaceState(history.state, '', current.href);
+    } catch (err) { /* Selection still works when file URLs are read-only. */ }
+  }));
+  window.addEventListener('popstate', readFilter);
+  window.addEventListener('hashchange', readFilter);
+  readFilter();
+  bar.hidden = false;
+})();
 </script>
 
-<script src="brand.js"></script>
 
 <!-- BN/SYSLOG :: left among the evidence. proof is the second room. :: GgzX2o :: walk the path a client walks — the journey is the order -->
-</body>
+<script src="brand.js" defer></script></body>
 </html>
